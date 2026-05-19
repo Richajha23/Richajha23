@@ -1,6 +1,6 @@
 👋 Hey, I’m Richa Jha
 
-I build apps, solve problems, and work with machine learning models. My focus areas include Flutter development, Data Structures & Algorithms in Java, and Python-based ML workflows. I prefer writing clean, efficient code and constantly pushing myself to level up.
+I build apps, solve problems, and work with machine learning models. My focus areas include Flutter development, Data Structures & Algorithms in Java, and Python. I prefer writing clean, efficient code and constantly pushing myself to level up.
 
 ⸻
 
@@ -15,16 +15,6 @@ Programming
 	•	Java (DSA, OOPs)
 	•	Python
 	•	C, C++
-
-Machine Learning
-	•	NumPy
-	•	Pandas
-	•	Matplotlib
-	•	Scikit-Learn
-	•	ML Fundamentals
-	•	Deep Learning Basics
-	•	Machine Learning Lifecycle (MLL)
-	•	RAG Chain
 
 ⸻
 
