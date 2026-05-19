@@ -69,17 +69,14 @@ Tech: Java
 - 📫 How to reach me **jharicha874@gmail.com**
 
 
-<h3 align="left">Languages and Tools:</h3> 
 <h3 align="left">Languages and Tools:</h3>
 
 <p align="left">
   <a href="#"><img src="https://skillicons.dev/icons?i=c" height="45" /></a>
   <a href="#"><img src="https://skillicons.dev/icons?i=cpp" height="45" /></a>
-  <a href="#"><img src="https://skillicons.dev/icons?i=html" height="45" /></a>
   <a href="#"><img src="https://skillicons.dev/icons?i=android" height="45" /></a>
   <a href="#"><img src="https://skillicons.dev/icons?i=git" height="45" /></a>
   <a href="#"><img src="https://skillicons.dev/icons?i=github" height="45" /></a>
   <a href="#"><img src="https://skillicons.dev/icons?i=vscode" height="45" /></a>
-  <a href="#"><img src="https://skillicons.dev/icons?i=ps" height="45" /></a>
   <a href="#"><img src="https://skillicons.dev/icons?i=canva" height="45" /></a>
 </p>
