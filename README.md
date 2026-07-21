@@ -6,12 +6,20 @@
 <h1 align="center">Hi 👋, I'm Richa Jha</h1>
 
 <h3 align="center">
-  Flutter Developer • iOS Developer • Software Engineering Enthusiast
+  Flutter Developer • iOS Developer • Computer Science Student • Software Engineer Aspirant
 </h3>
 
 <p align="center">
   <img
-    src="https://readme-typing-svg.herokuapp.com?font=Poppins&weight=600&size=23&duration=3000&pause=900&color=9F6C59&center=true&vCenter=true&repeat=true&width=900&height=70&lines=Building+Cross-Platform+Mobile+Applications;Developing+Flutter+Apps+for+Android+and+iOS;Working+with+FastAPI%2C+Firebase+and+PostgreSQL;Practicing+Data+Structures+and+Algorithms;Turning+Ideas+into+Reliable+Software"
+    width="380"
+    src="https://media.giphy.com/media/ZVik7pBtu9dNS/giphy.gif"
+    alt="Developer working animation"
+  />
+</p>
+
+<p align="center">
+  <img
+    src="https://readme-typing-svg.herokuapp.com?font=Poppins&weight=600&size=23&duration=3000&pause=900&color=9F6C59&center=true&vCenter=true&repeat=true&width=900&height=70&lines=Building+Beautiful+Flutter+Applications;Developing+Android+and+iOS+Apps;Creating+Scalable+FastAPI+Backends;Learning+Salesforce+Development;Practicing+Java+DSA+Daily;Always+Building.+Always+Learning."
     alt="Animated introduction"
   />
 </p>
@@ -31,7 +39,7 @@
     />
   </a>
 
-  <a href="./Richa_Kumari_Resume.pdf">
+  <a href="https://github.com/user-attachments/files/30216101/Richa_Kumari_Resume_OnePage.pdf">
     <img
       src="https://img.shields.io/badge/View-My%20Resume-E6B8A2?style=for-the-badge&logo=adobeacrobatreader&logoColor=4B3937"
       alt="Resume"
@@ -59,7 +67,10 @@
 ### Mobile and Application Development
 
 <p>
-  <img src="https://skillicons.dev/icons?i=flutter,dart,swift,firebase,androidstudio,xcode" alt="Mobile development skills" />
+  <img
+    src="https://skillicons.dev/icons?i=flutter,dart,swift,firebase,androidstudio,xcode"
+    alt="Mobile development skills"
+  />
 </p>
 
 - Flutter and Dart
@@ -73,7 +84,10 @@
 ### Programming Languages
 
 <p>
-  <img src="https://skillicons.dev/icons?i=java,python,c,cpp" alt="Programming languages" />
+  <img
+    src="https://skillicons.dev/icons?i=java,python,c,cpp"
+    alt="Programming languages"
+  />
 </p>
 
 - Java
@@ -86,7 +100,10 @@
 ### Backend Development
 
 <p>
-  <img src="https://skillicons.dev/icons?i=fastapi,python" alt="Backend development" />
+  <img
+    src="https://skillicons.dev/icons?i=fastapi,python"
+    alt="Backend development"
+  />
 </p>
 
 - FastAPI
@@ -102,7 +119,10 @@
 ### Databases and Cloud
 
 <p>
-  <img src="https://skillicons.dev/icons?i=postgres,firebase,mysql" alt="Database skills" />
+  <img
+    src="https://skillicons.dev/icons?i=postgres,firebase,mysql"
+    alt="Database skills"
+  />
 </p>
 
 - PostgreSQL
@@ -115,7 +135,10 @@
 ### Development Tools
 
 <p>
-  <img src="https://skillicons.dev/icons?i=git,github,vscode,androidstudio,postman" alt="Development tools" />
+  <img
+    src="https://skillicons.dev/icons?i=git,github,vscode,androidstudio,postman"
+    alt="Development tools"
+  />
 </p>
 
 - Git and GitHub
@@ -194,10 +217,29 @@ A responsive Flutter calculator supporting standard arithmetic operations.
 
 ---
 
+### 🚀 Influence Nexus
+
+A Flutter and FastAPI social media platform focused on creators, campaigns, events, collaborations and payments.
+
+**Current work**
+
+- Flutter mobile development
+- iOS and Android testing
+- FastAPI backend integration
+- Email OTP authentication
+- Creator-focused features
+- Campaign and collaboration workflows
+- Responsive UI development
+
+> Only non-confidential information is shown because this is an office project.
+
+---
+
 ## 💼 Experience and Achievements
 
 - 💻 Software Developer Intern and Trainee at **Corizo**
 - ☁️ Salesforce Programming Architect Intern and Trainee
+- 📱 Flutter Developer Intern — **Influence Nexus**
 - 🏆 Smart India Hackathon participant — **2023, 2024 and 2025**
 - 💡 Participated in hackathons at UEM, Manipal, Shankara Global and Amity
 - 🥉 Project Leader at Scintillations Tech Fest — **3rd position**
@@ -266,6 +308,17 @@ A responsive Flutter calculator supporting standard arithmetic operations.
 
 ---
 
+## 🏆 GitHub Trophies
+
+<p align="center">
+  <img
+    src="https://github-profile-trophy.vercel.app/?username=Richajha23&theme=gruvbox&no-frame=true&margin-w=10&row=1&column=6"
+    alt="GitHub trophies"
+  />
+</p>
+
+---
+
 ## 🎯 Current Goals
 
 - Build production-ready Flutter applications
@@ -275,13 +328,14 @@ A responsive Flutter calculator supporting standard arithmetic operations.
 - Create clean and well-documented repositories
 - Contribute to meaningful open-source projects
 - Build a strong portfolio for software development opportunities
+- Continue building **Influence Nexus** with Flutter and FastAPI
 
 ---
 
 ## 📄 Resume
 
 <p align="center">
-  <a href="./Richa_Kumari_Resume.pdf">
+  <a href="https://github.com/user-attachments/files/30216101/Richa_Kumari_Resume_OnePage.pdf">
     <img
       src="https://img.shields.io/badge/Download%20My%20Resume-9F6C59?style=for-the-badge&logo=adobeacrobatreader&logoColor=white"
       alt="Download résumé"
