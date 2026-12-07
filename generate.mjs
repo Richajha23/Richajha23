@@ -58,6 +58,10 @@ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 21474836
   const tech = [['Flutter', C.sky], ['Kotlin', C.mint], ['FastAPI', C.gold], ['Firebase', C.coral], ['PostgreSQL', C.violet]];
   let cx = 64; const chips = tech.map(([l, a], i) => { const c = chip(cx, 352, l, a, 15, 34, 0.2 + i * 0.15); cx += c.w + 10; return c.svg; }).join('');
   const stars = Array.from({ length: 34 }, () => { const x = 20 + rnd() * (W - 40), y = 14 + rnd() * (H - 28), r = 0.8 + rnd() * 1.8, d = 1.8 + rnd() * 3, b = rnd() * 4; const col = [C.ink, C.sky, C.pink, C.gold][Math.floor(rnd() * 4)]; return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="${col}"><animate attributeName="opacity" values=".1;.9;.1" dur="${d.toFixed(1)}s" begin="-${b.toFixed(1)}s" repeatCount="indefinite"/></circle>`; }).join('');
+  const orbitR = 152, orbit = [['Flutter', C.sky, 200], ['iOS', C.pink, 272], ['FastAPI', C.gold, 344], ['Firebase', C.coral, 56], ['Dart', C.mint, 128]].map(([l, a, deg]) => {
+    const rad = (deg * Math.PI) / 180, x = AX + orbitR * Math.cos(rad), y = AY + orbitR * Math.sin(rad), w = tw(l, 13) + 24;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="26s" repeatCount="indefinite"/><rect x="${-w / 2}" y="-14" width="${w}" height="28" rx="14" fill="${C.bg1}" stroke="${a}" stroke-width="1.6"/><text y="4.5" font-size="13" font-weight="700" fill="${a}" text-anchor="middle">${l}</text></g></g>`;
+  }).join('');
   const k = (2 * AR) / 310;   // photo crop: a 310px square starting at (62, 22) of the 420px picture
   const face = photo
     ? `<image href="data:image/jpeg;base64,${photo.toString('base64')}" x="${(AX - AR - 62 * k).toFixed(1)}" y="${(AY - AR - 22 * k).toFixed(1)}" width="${(420 * k).toFixed(1)}" height="${(420 * k).toFixed(1)}" clip-path="url(#face)" preserveAspectRatio="xMidYMid slice"/>`
@@ -86,6 +90,7 @@ ${chips}
 <circle cx="${AX}" cy="${AY}" r="${AR + 14}" fill="none" stroke="url(#ring)" stroke-width="5" stroke-linecap="round" stroke-dasharray="240 120"><animateTransform attributeName="transform" type="rotate" from="0 ${AX} ${AY}" to="360 ${AX} ${AY}" dur="9s" repeatCount="indefinite"/></circle>
 <circle cx="${AX}" cy="${AY}" r="${AR + 8}" fill="none" stroke="${C.pink}" stroke-opacity=".5" stroke-width="2"><animate attributeName="r" values="${AR + 8};${AR + 30};${AR + 8}" dur="3.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".55;0;.55" dur="3.6s" repeatCount="indefinite"/></circle>
 <g class="float3">${face}<circle cx="${AX}" cy="${AY}" r="${AR}" fill="none" stroke="${C.bg1}" stroke-width="4"/></g>
+<g><animateTransform attributeName="transform" type="rotate" from="0 ${AX} ${AY}" to="360 ${AX} ${AY}" dur="26s" repeatCount="indefinite"/>${orbit}</g>
 `;
   await out('banner.svg', svg(W, H, 'Richa Jha, Flutter and iOS developer', body, `
 .float2{animation:float 7s ease-in-out infinite;animation-delay:-2s}
