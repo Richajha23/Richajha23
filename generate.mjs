@@ -57,19 +57,7 @@ let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 21474836
   const roleColors = [C.sky, C.pink, C.gold, C.mint];
   const tech = [['Flutter', C.sky], ['Kotlin', C.mint], ['FastAPI', C.gold], ['Firebase', C.coral], ['PostgreSQL', C.violet]];
   let cx = 64; const chips = tech.map(([l, a], i) => { const c = chip(cx, 352, l, a, 15, 34, 0.2 + i * 0.15); cx += c.w + 10; return c.svg; }).join('');
-  const code = [
-    [['final ', C.sky], ['richa', C.ink], [' = ', C.mute], ['Developer', C.pink], ['(', C.mute]],
-    [['  mobile: ', C.ink], ["['Flutter', 'iOS']", C.gold], [',', C.mute]],
-    [['  backend: ', C.ink], ["'FastAPI'", C.gold], [',', C.mute]],
-    [['  learning: ', C.ink], ["['Kotlin']", C.gold], [',', C.mute]],
-    [['  building: ', C.ink], ["'always'", C.gold], [',', C.mute]],
-    [[');', C.mute]],
-  ].map((parts, i) => `<text class="m line" font-size="13" x="24" y="${76 + i * 27}" style="animation-delay:${(0.5 + i * 0.35).toFixed(2)}s" xml:space="preserve">${parts.map(([t, c]) => `<tspan fill="${c}">${esc(t)}</tspan>`).join('')}</text>`).join('');
   const stars = Array.from({ length: 34 }, () => { const x = 20 + rnd() * (W - 40), y = 14 + rnd() * (H - 28), r = 0.8 + rnd() * 1.8, d = 1.8 + rnd() * 3, b = rnd() * 4; const col = [C.ink, C.sky, C.pink, C.gold][Math.floor(rnd() * 4)]; return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="${col}"><animate attributeName="opacity" values=".1;.9;.1" dur="${d.toFixed(1)}s" begin="-${b.toFixed(1)}s" repeatCount="indefinite"/></circle>`; }).join('');
-  const orbitR = 152, orbit = [['Flutter', C.sky, 200], ['iOS', C.pink, 272], ['FastAPI', C.gold, 344], ['Firebase', C.coral, 56], ['Dart', C.mint, 128]].map(([l, a, deg]) => {
-    const rad = (deg * Math.PI) / 180, x = AX + orbitR * Math.cos(rad), y = AY + orbitR * Math.sin(rad), w = tw(l, 13) + 24;
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="26s" repeatCount="indefinite"/><rect x="${-w / 2}" y="-14" width="${w}" height="28" rx="14" fill="${C.bg1}" stroke="${a}" stroke-width="1.6"/><text y="4.5" font-size="13" font-weight="700" fill="${a}" text-anchor="middle">${l}</text></g></g>`;
-  }).join('');
   const k = (2 * AR) / 310;   // photo crop: a 310px square starting at (62, 22) of the 420px picture
   const face = photo
     ? `<image href="data:image/jpeg;base64,${photo.toString('base64')}" x="${(AX - AR - 62 * k).toFixed(1)}" y="${(AY - AR - 22 * k).toFixed(1)}" width="${(420 * k).toFixed(1)}" height="${(420 * k).toFixed(1)}" clip-path="url(#face)" preserveAspectRatio="xMidYMid slice"/>`
@@ -87,25 +75,18 @@ ${card(W, H, 34)}
 <circle class="drift2" cx="1150" cy="430" r="120" fill="${C.gold}" opacity=".20" filter="url(#blur)"/>
 ${stars}
 
-<g transform="translate(64 60)"><rect width="172" height="34" rx="17" fill="${tint(C.violet, 0.18)}" stroke="${tint(C.violet, 0.8)}"/><circle cx="20" cy="17" r="5" fill="${C.mint}"><animate attributeName="opacity" values="1;.2;1" dur="2s" repeatCount="indefinite"/></circle><text x="36" y="22" font-size="13" font-weight="700" letter-spacing="2" fill="${C.ink}">HELLO, WORLD</text></g>
 <text x="62" y="196" font-size="94" font-weight="800" fill="url(#shine)" letter-spacing="-2">Richa Jha</text>
 ${roles.map((r, i) => `<text class="role${i ? '' : ' first'}" x="64" y="262" font-size="33" font-weight="700" fill="${roleColors[i]}" style="animation-delay:${i * 3}s">${esc(r)}</text>`).join('\n')}
-<text x="64" y="308" font-size="19" fill="${C.mute}">Final-year CSE student · Jaipur, India</text>
+<text x="64" y="308" font-size="19" fill="${C.mute}">Final-year CSE · Arya College, Jaipur</text>
 ${chips}
 
-<g transform="translate(578 112) rotate(-3 120 118)"><g class="float2">
-  <rect width="258" height="236" rx="20" fill="#0c1738" fill-opacity=".92" stroke="${C.line}" stroke-width="1.5"/>
-  <circle cx="24" cy="24" r="5.5" fill="#ff6b6b"/><circle cx="44" cy="24" r="5.5" fill="${C.gold}"/><circle cx="64" cy="24" r="5.5" fill="${C.mint}"/>
-  <text x="240" y="29" font-size="11" fill="${C.mute}" text-anchor="end" class="m">richa.dart</text>
-  ${code}
-  <rect x="44" y="199" width="8" height="15" fill="${C.pink}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
-</g></g>
+
 
 <circle cx="${AX}" cy="${AY}" r="${AR + 26}" fill="none" stroke="${C.violet}" stroke-opacity=".5" stroke-dasharray="3 9" stroke-width="2.5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 ${AX} ${AY}" to="-360 ${AX} ${AY}" dur="40s" repeatCount="indefinite"/></circle>
 <circle cx="${AX}" cy="${AY}" r="${AR + 14}" fill="none" stroke="url(#ring)" stroke-width="5" stroke-linecap="round" stroke-dasharray="240 120"><animateTransform attributeName="transform" type="rotate" from="0 ${AX} ${AY}" to="360 ${AX} ${AY}" dur="9s" repeatCount="indefinite"/></circle>
 <circle cx="${AX}" cy="${AY}" r="${AR + 8}" fill="none" stroke="${C.pink}" stroke-opacity=".5" stroke-width="2"><animate attributeName="r" values="${AR + 8};${AR + 30};${AR + 8}" dur="3.6s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".55;0;.55" dur="3.6s" repeatCount="indefinite"/></circle>
 <g class="float3">${face}<circle cx="${AX}" cy="${AY}" r="${AR}" fill="none" stroke="${C.bg1}" stroke-width="4"/></g>
-<g><animateTransform attributeName="transform" type="rotate" from="0 ${AX} ${AY}" to="360 ${AX} ${AY}" dur="26s" repeatCount="indefinite"/>${orbit}</g>`;
+`;
   await out('banner.svg', svg(W, H, 'Richa Jha, Flutter and iOS developer', body, `
 .float2{animation:float 7s ease-in-out infinite;animation-delay:-2s}
 .float3{animation:float 5.5s ease-in-out infinite}
@@ -127,9 +108,9 @@ await out('divider.svg', svg(1200, 12, 'divider', `
 
 /* ================= DATA ================= */
 const SKILLS = [
-  ['Mobile', C.sky, ['Flutter', 'Kotlin (Android)', 'iOS', 'Android', 'Cross-platform apps', 'Material Design']],
+  ['Mobile', C.sky, ['Flutter', 'Kotlin (Android)', 'iOS', 'Android', 'Material Design']],
   ['Languages', C.gold, ['Python', 'Dart', 'Java', 'Kotlin', 'C', 'SQL']],
-  ['Backend', C.pink, ['FastAPI', 'SQLAlchemy', 'Alembic', 'Pydantic', 'JWT auth', 'Uvicorn', 'Authentication and authorization', 'Multi-vendor architecture']],
+  ['Backend', C.pink, ['FastAPI', 'SQLAlchemy', 'Alembic', 'Pydantic', 'JWT auth', 'Uvicorn']],
   ['Data and cloud', C.mint, ['PostgreSQL', 'MySQL', 'DBeaver', 'Firebase Auth', 'Cloud Firestore', 'Firebase Storage']],
   ['Tools', C.violet, ['Git', 'GitHub', 'VS Code', 'Android Studio', 'Xcode', 'Postman', 'Swagger']],
   ['Deployment', C.coral, ['Google Play Store', 'Apple App Store']],
@@ -187,20 +168,6 @@ const BTN = [['btn-email.svg', 'Email me', C.pink], ['btn-resume.svg', 'View res
 for (const [file, label, a] of BTN) {
   const w = tw(label, 15, 0.6) + 60, h = 46;
   await out(file, svg(w, h, label, `<defs><linearGradient id="bb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${tint(a, 0.28)}"/><stop offset="1" stop-color="${tint(C.violet, 0.28)}"/></linearGradient></defs><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="23" fill="url(#bg)"/><rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="23" fill="url(#bb)" stroke="${a}" stroke-width="2"/><circle cx="24" cy="23" r="4.5" fill="${a}"><animate attributeName="r" values="4;6;4" dur="2s" repeatCount="indefinite"/></circle><text x="${w / 2 + 8}" y="28" font-size="15" font-weight="700" fill="${C.ink}" text-anchor="middle">${esc(label)}</text>`));
-}
-
-/* ================= FOOTER ================= */
-{
-  const W = 1200, H = 160, q = ['Consistency beats perfection.', 'Build. Learn. Improve. Repeat.', 'One mobile experience at a time.'];
-  const stars = Array.from({ length: 22 }, () => `<circle cx="${(20 + rnd() * (W - 40)).toFixed(0)}" cy="${(12 + rnd() * (H - 24)).toFixed(0)}" r="${(0.8 + rnd() * 1.6).toFixed(1)}" fill="${[C.ink, C.sky, C.pink, C.gold][Math.floor(rnd() * 4)]}"><animate attributeName="opacity" values=".1;.9;.1" dur="${(2 + rnd() * 3).toFixed(1)}s" begin="-${(rnd() * 4).toFixed(1)}s" repeatCount="indefinite"/></circle>`).join('');
-  const body = `${card(W, H, 30)}<circle class="drift" cx="260" cy="150" r="100" fill="${C.violet}" opacity=".35" filter="url(#blur)"/><circle class="drift2" cx="980" cy="20" r="100" fill="${C.pink}" opacity=".28" filter="url(#blur)"/>${stars}
-${q.map((t, i) => `<text class="role${i ? '' : ' first'}" x="${W / 2}" y="${H / 2 + 10}" font-size="36" font-weight="800" fill="url(#aurora)" text-anchor="middle" style="animation-delay:${i * 4}s">${esc(t)}</text>`).join('')}
-<text x="${W / 2}" y="${H - 26}" font-size="13" fill="${C.mute}" text-anchor="middle" letter-spacing="3">THANKS FOR VISITING</text>`;
-  await out('footer.svg', svg(W, H, 'Consistency beats perfection', body, `
-.role{opacity:0;animation:role 12s infinite}
-@keyframes role{0%{opacity:0;transform:translateY(12px)}5%{opacity:1;transform:none}29%{opacity:1;transform:none}33%{opacity:0;transform:translateY(-12px)}100%{opacity:0}}
-.drift{animation:drift 9s ease-in-out infinite alternate}.drift2{animation:drift 12s ease-in-out infinite alternate-reverse}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,20px)}}`));
 }
 
 /* ================= CARTOON AVATAR (drawn from your photo: long dark wavy hair, striped shirt, lanyard) ================= */
@@ -281,7 +248,7 @@ await out('avatar.svg', svg(400, 400, "Richa's Bitmoji in a navy blazer, waving"
 /* ---- ABOUT: full-body avatar on a bokeh stage (like a Snap), speech bubble, summary, four true numbers ---- */
 {
   const W = 1200, H = 520, PX = 30, PY = 30, PW = 280, PH = 460, k = 0.68;
-  const lines = wrapN('Final-year Computer Science (B.Tech) student and Flutter mobile app developer at Arya College of Engineering & IT, Jaipur. I build cross-platform apps with Flutter, FastAPI and Firebase, with secure authentication (JWT, Firebase Auth) and multi-vendor backend architecture, on a solid base in DSA, OOP, DBMS and Operating Systems.', 80);
+  const lines = wrapN("I'm in my final year of CSE at Arya College in Jaipur. I mostly build Flutter apps, usually with FastAPI or Firebase behind them. Right now I'm interning at Tech Pro Solutions, working on a native Android app in Kotlin. Outside of code you'll find me at hackathons, college fests and dance practice.", 80);
   const tiles = [['9.8', 'CGPA', C.mint], ['4', 'internships', C.pink], ['3', 'years at Smart India Hackathon', C.gold], ['4', 'featured projects', C.sky]];
   const tx0 = 350, tW = (W - 40 - tx0 - 3 * 14) / 4, oy = 28;
   let body = card(W, H) + glow(220, 460, 160, C.sky, 0.3) + glow(1100, 60, 140, C.pink, 0.24, 'drift2');
@@ -294,16 +261,15 @@ await out('avatar.svg', svg(400, 400, "Richa's Bitmoji in a navy blazer, waving"
   body += `<rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" rx="30" fill="none" stroke="url(#aurora)" stroke-width="3"/>`;
   body += `<defs><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>`;
   body += `<g class="bubble"><path d="M${tx0},${56 + oy} h232 a18,18 0 0 1 18,18 v28 a18,18 0 0 1 -18,18 h-196 l-20,18 l4,-18 h-18 a18,18 0 0 1 -18,-18 v-28 a18,18 0 0 1 18,-18 z" fill="${C.sky}" fill-opacity=".2" stroke="${C.sky}" stroke-width="2"/>${txt(tx0 + 22, 98 + oy, 26, 800, C.ink, "Hi, I'm Richa!")}</g>`;
-  body += txt(tx0 + 280, 98 + oy, 17, 600, C.mute, 'Nice to meet you.', 'class="pop" style="animation-delay:.6s"');
-  lines.forEach((l, i) => { body += txt(tx0, 168 + oy + i * 27, 18, 500, C.ink, l, `class="rise" style="animation-delay:${(0.3 + i * 0.12).toFixed(2)}s"`); });
+    lines.forEach((l, i) => { body += txt(tx0, 168 + oy + i * 27, 18, 500, C.ink, l, `class="rise" style="animation-delay:${(0.3 + i * 0.12).toFixed(2)}s"`); });
   const ty = 168 + oy + lines.length * 27 + 22;
   tiles.forEach(([big, small, a], i) => { const x = tx0 + i * (tW + 14); body += `<g class="pop" style="animation-delay:${(0.8 + i * 0.12).toFixed(2)}s"><rect x="${x}" y="${ty}" width="${tW}" height="88" rx="20" fill="${tint(a, 0.12)}" stroke="${tint(a, 0.65)}"/>${txt(x + 20, ty + 44, 36, 800, a, big)}${wrapN(small, 20).map((l, j) => txt(x + 20, ty + 66 + j * 15, 13, 500, C.mute, l)).join('')}</g>`; });
-  const cy2 = ty + 88 + 22, cw = tw('Open to full-time Software Engineer / Mobile App Developer roles', 15) + 56;
-  body += `<g class="pop" style="animation-delay:1.4s"><rect x="${tx0}" y="${cy2}" width="${cw}" height="34" rx="17" fill="${tint(C.mint, 0.14)}" stroke="${tint(C.mint, 0.8)}"/><circle cx="${tx0 + 20}" cy="${cy2 + 17}" r="5" fill="${C.mint}"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>${txt(tx0 + 36, cy2 + 22, 15, 700, C.ink, 'Open to full-time Software Engineer / Mobile App Developer roles')}</g>`;
+  const cy2 = ty + 88 + 22, cw = tw('Open to full-time SDE and mobile developer roles', 15) + 56;
+  body += `<g class="pop" style="animation-delay:1.4s"><rect x="${tx0}" y="${cy2}" width="${cw}" height="34" rx="17" fill="${tint(C.mint, 0.14)}" stroke="${tint(C.mint, 0.8)}"/><circle cx="${tx0 + 20}" cy="${cy2 + 17}" r="5" fill="${C.mint}"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>${txt(tx0 + 36, cy2 + 22, 15, 700, C.ink, 'Open to full-time SDE and mobile developer roles')}</g>`;
   await out('about.svg', svg(W, H, "About Richa: final-year CSE student and Flutter developer, CGPA 9.8, four internships, three Smart India Hackathons, four featured projects", body, AVCSS + DRIFT + `.bubble{animation:bub 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:left bottom}@keyframes bub{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.6deg) translateY(-3px)}}`));
 }
 /* ---- section headings (a dark bar, so they read well on a white or a dark GitHub page) ---- */
-for (const [file, label, sub, a] of [['h-projects.svg', 'Featured projects', 'Apps I built, end to end', C.coral], ['h-experience.svg', 'Experience and education', 'Where I have worked and studied', C.violet], ['h-achievements.svg', 'Achievements', 'Hackathons, leadership and stage', C.gold], ['h-learning.svg', 'Learning and goals', 'What I am working on next', C.mint], ['h-connect.svg', "Let's connect", 'Say hello', C.pink]]) {
+for (const [file, label, sub, a] of [['h-projects.svg', 'Projects', '', C.coral], ['h-experience.svg', 'Experience', '', C.violet], ['h-achievements.svg', 'Achievements', '', C.gold], ['h-learning.svg', 'Right now', '', C.mint]]) {
   const W = 1200, H = 84;
   await out(file, svg(W, H, label, `${card(W, H, 26, tint(a, 0.55))}${glow(W - 120, 40, 90, a, 0.28)}<g clip-path="url(#hc)"><rect class="sweep" x="0" y="${H - 5}" width="180" height="5" fill="${a}"/></g>
 <defs><clipPath id="hc"><rect width="${W}" height="${H}" rx="26"/></clipPath></defs>
@@ -368,7 +334,7 @@ ${txt(54, 52, 36, 800, C.ink, label)}${txt(54 + tw(label, 36, 0.56) + 24, 51, 18
 {
   const W = 1200, H = 330, pw = 570;
   const learning = ['Kotlin and native Android', 'Advanced Flutter and clean architecture', 'iOS development with Xcode', 'FastAPI and PostgreSQL', 'Salesforce and Apex', 'Java data structures and algorithms'];
-  const goals = ['Land a full-time Software Engineer / Mobile App Developer role', 'Build production-ready Flutter and Android apps', 'Practise DSA every week', 'Keep repositories clean and well documented', 'Contribute to open source'];
+  const goals = ['A full-time SDE or mobile developer role after graduation', 'Finish the Kotlin app from my internship', 'Solve DSA problems every week', 'Push my projects here more often'];
   let body = card(W, H) + glow(300, 40, 130, C.mint, 0.18) + glow(900, 300, 140, C.violet, 0.28, 'drift2');
   const panel = (x, title, a, items, kind) => {
     let s = `<rect x="${x}" y="24" width="${pw}" height="${H - 48}" rx="24" fill="${tint(a, 0.08)}" stroke="${tint(a, 0.5)}"/>${txt(x + 28, 62, 22, 800, a, title)}`;
@@ -384,19 +350,8 @@ ${txt(54, 52, 36, 800, C.ink, label)}${txt(54 + tw(label, 36, 0.56) + 24, 51, 18
     });
     return s;
   };
-  body += panel(24, 'Learning now', C.mint, learning, 'learn') + panel(W - 24 - pw, 'Where I am heading', C.pink, goals, 'goal');
-  await out('learning.svg', svg(W, H, 'Learning now: Kotlin, Flutter, Xcode, FastAPI, PostgreSQL, Salesforce, Java DSA. Goals: a full-time Software Engineer or Mobile App Developer role', body, DRIFT));
-}
-
-/* ---- CONNECT: call-to-action card ---- */
-{
-  const W = 1200, H = 236, EMAIL = 'jharicha874@gmail.com';
-  let body = card(W, H, 30) + glow(220, 40, 140, C.pink, 0.3) + glow(1000, 160, 150, C.violet, 0.35, 'drift2');
-  body += txt(W / 2, 82, 44, 800, 'url(#aurora)', "Let's build something together.", 'text-anchor="middle"');
-  body += txt(W / 2, 124, 19, 500, C.mute, 'Open to full-time Software Engineer / Mobile App Developer roles · Jaipur, India', 'text-anchor="middle"');
-  { const ew = tw(EMAIL, 18, 0.6) + 70, ex = W / 2 - ew / 2; body += `<g class="pop" style="animation-delay:.4s"><rect x="${ex}" y="150" width="${ew}" height="44" rx="22" fill="${tint(C.pink, 0.16)}" stroke="${C.pink}" stroke-width="1.8"/><rect x="${ex + 20}" y="163" width="24" height="18" rx="3" fill="none" stroke="${C.pink}" stroke-width="2"/><path d="M${ex + 21},${164} L${ex + 32},${173} L${ex + 43},${164}" fill="none" stroke="${C.pink}" stroke-width="2" stroke-linejoin="round"/>${txt(ex + 56, 178, 18, 700, C.ink, EMAIL)}</g>`; }
-  body += [[120, 60, C.sky], [1080, 50, C.gold], [1010, 190, C.mint], [190, 190, C.pink]].map(([x, y, col], i) => `<path d="M${x},${y - 12} L${x + 4},${y - 4} L${x + 12},${y} L${x + 4},${y + 4} L${x},${y + 12} L${x - 4},${y + 4} L${x - 12},${y} L${x - 4},${y - 4} Z" fill="${col}"><animate attributeName="opacity" values=".2;1;.2" dur="${2 + i * 0.5}s" repeatCount="indefinite"/></path>`).join('');
-  await out('connect.svg', svg(W, H, "Let's build something together. Open to full-time Software Engineer or Mobile App Developer roles. Email: jharicha874@gmail.com", body, DRIFT));
+  body += panel(24, 'Learning', C.mint, learning, 'learn') + panel(W - 24 - pw, 'Next up', C.pink, goals, 'goal');
+  await out('learning.svg', svg(W, H, 'Learning: Kotlin, Flutter, Xcode, FastAPI, PostgreSQL, Salesforce, Java DSA. Next up: a full-time SDE or mobile developer role', body, DRIFT));
 }
 
 /* ================= ACTIVITY (live or snapshot) ================= */
@@ -418,31 +373,60 @@ async function loadDays() {
 {
   const { days, today, live } = await loadDays();
   const iso = (d) => d.toISOString().slice(0, 10);
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const nice = (s) => { const d = new Date(s + 'T00:00:00Z'); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
   const end = new Date(today + 'T00:00:00Z');
   const lastSunday = new Date(end); lastSunday.setUTCDate(end.getUTCDate() - end.getUTCDay());
   const start = new Date(lastSunday); start.setUTCDate(lastSunday.getUTCDate() - 52 * 7);
   const all = []; for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) all.push([iso(d), days[iso(d)] || 0]);
   const total = all.reduce((s, x) => s + x[1], 0), active = all.filter((x) => x[1] > 0).length;
-  let best = 0, run = 0; for (const [, n] of all) { run = n ? run + 1 : 0; best = Math.max(best, run); }
+  // longest streak (with its dates) and the current one (today or yesterday still counts)
+  let best = 0, bestFrom = '', bestTo = '', run = 0, runFrom = '';
+  for (const [d, n] of all) { if (n) { if (!run) runFrom = d; run++; if (run > best) { best = run; bestFrom = runFrom; bestTo = d; } } else run = 0; }
+  let cur = 0; for (let i = all.length - 1; i >= 0; i--) { if (all[i][1]) cur++; else if (i === all.length - 1) continue; else break; }
   const busiest = all.reduce((m, x) => (x[1] > m[1] ? x : m), ['', 0]);
-  const level = (n) => (n === 0 ? 'rgba(127,212,255,.10)' : n <= 2 ? '#3d6bd1' : n <= 4 ? C.sky : n <= 7 ? C.pink : C.gold);
-  const W = 1200, cell = 16, gap = 4, gx = 40, gy = 120, cols = 53;
-  let cells = '', months = '', lastMonth = -1;
-  for (let c = 0; c < cols; c++) {
-    for (let r = 0; r < 7; r++) {
-      const d = new Date(start); d.setUTCDate(start.getUTCDate() + c * 7 + r); if (d > end) continue;
-      const n = days[iso(d)] || 0;
-      cells += `<rect class="cell${n >= 8 ? ' hot' : ''}" style="animation-delay:${(c * 0.025).toFixed(3)}s" x="${gx + c * (cell + gap)}" y="${gy + r * (cell + gap)}" width="${cell}" height="${cell}" rx="4" fill="${level(n)}"><title>${n} on ${iso(d)}</title></rect>`;
-    }
-    const m = new Date(start.getTime() + c * 7 * 864e5).getUTCMonth();
-    if (m !== lastMonth && c < cols - 2) { months += `<text x="${gx + c * (cell + gap)}" y="${gy - 12}" font-size="13" fill="${C.mute}">${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m]}</text>`; lastMonth = m; }
-  }
-  const tiles = [[total.toLocaleString('en-US'), 'contributions, last 12 months', C.pink], [String(active), 'active days', C.sky], [best + (best === 1 ? ' day' : ' days'), 'longest streak', C.gold], [busiest[1] ? String(busiest[1]) : '0', busiest[1] ? `busiest day, ${busiest[0]}` : 'busiest day', C.mint]];
-  const ty = gy + 7 * (cell + gap) + 26, tw2 = (W - 80 - 3 * 16) / 4, H = ty + 92 + 28;
-  let body = card(W, H) + `<circle class="drift" cx="1100" cy="60" r="120" fill="${C.violet}" opacity=".30" filter="url(#blur)"/><text x="40" y="44" font-size="13" font-weight="700" letter-spacing="3" fill="${C.ink}">ACTIVITY</text><rect x="${40 + 92}" y="37" width="50" height="4" rx="2" fill="url(#aurora)"/><text x="${W - 40}" y="44" font-size="13" fill="${C.mute}" text-anchor="end">${live ? 'Updated daily from GitHub' : 'Snapshot of ' + today}</text>`;
-  body += `<text x="40" y="82" font-size="26" font-weight="800" fill="${C.ink}">Shipping, one commit at a time</text>` + months + cells;
-  tiles.forEach(([big, small, a], i) => { const x = 40 + i * (tw2 + 16); body += `<g><rect x="${x}" y="${ty}" width="${tw2}" height="92" rx="20" fill="${tint(a, 0.12)}" stroke="${tint(a, 0.6)}"/><text x="${x + 22}" y="${ty + 46}" font-size="36" font-weight="800" fill="${a}">${esc(big)}</text><text x="${x + 22}" y="${ty + 72}" font-size="14" fill="${C.mute}">${esc(small)}</text></g>`; });
-  await out('activity.svg', svg(W, H, `GitHub activity: ${total} contributions in the last 12 months`, body, `.cell{opacity:0;animation:cellin .35s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes cellin{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}.hot{animation:cellin .35s ease-out forwards,glow 2.4s ease-in-out 2s infinite}@keyframes glow{0%,100%{filter:none}50%{filter:brightness(1.35)}}.drift{animation:drift 9s ease-in-out infinite alternate}@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-60px,24px)}}`));
-  console.log(`activity: ${total} contributions, ${active} active days, longest streak ${best}, busiest ${busiest.join(' = ')} (${live ? 'live' : 'snapshot'})`);
+  // contributions per week, for the chart
+  const weeks = []; for (let i = 0; i < all.length; i += 7) weeks.push({ from: all[i][0], n: all.slice(i, i + 7).reduce((s, x) => s + x[1], 0) });
+  const W = 1200, H = 560;
+  let body = card(W, H) + `<circle class="drift" cx="1060" cy="80" r="140" fill="${C.violet}" opacity=".28" filter="url(#blur)"/><circle class="drift2" cx="160" cy="520" r="140" fill="${C.pink}" opacity=".18" filter="url(#blur)"/>`;
+  body += `<defs>
+  <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${C.coral}"/><stop offset=".6" stop-color="${C.gold}"/><stop offset="1" stop-color="#ffe7a3"/></linearGradient>
+  <linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.gold}"/><stop offset=".5" stop-color="${C.coral}"/><stop offset="1" stop-color="${C.pink}"/></linearGradient>
+  <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.pink}" stop-opacity=".55"/><stop offset=".6" stop-color="${C.violet}" stop-opacity=".15"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></linearGradient>
+  <clipPath id="reveal"><rect x="0" y="0" width="0" height="${H}"><animate attributeName="width" from="0" to="${W}" dur="2.2s" begin=".3s" fill="freeze"/></rect></clipPath>
+</defs>`;
+  body += txt(40, 52, 24, 800, C.ink, 'My GitHub activity') + txt(W - 40, 50, 13, 500, C.mute, live ? 'updates every day' : `as of ${nice(today)} ${today.slice(0, 4)}`, 'text-anchor="end"');
+  // three stat columns, streak ring in the middle
+  const colX = [220, W / 2, W - 220], sy = 170;
+  body += `<line x1="${W / 3 + 20}" x2="${W / 3 + 20}" y1="${sy - 70}" y2="${sy + 70}" stroke="${C.line}"/><line x1="${(2 * W) / 3 - 20}" x2="${(2 * W) / 3 - 20}" y1="${sy - 70}" y2="${sy + 70}" stroke="${C.line}"/>`;
+  body += `<g class="pop">${txt(colX[0], sy + 4, 54, 800, C.sky, total.toLocaleString('en-US'), 'text-anchor="middle"')}${txt(colX[0], sy + 38, 17, 700, C.ink, 'contributions', 'text-anchor="middle"')}${txt(colX[0], sy + 62, 14, 500, C.mute, `${nice(all[0][0])} ${all[0][0].slice(0, 4)} to ${nice(today)} ${today.slice(0, 4)}`, 'text-anchor="middle"')}</g>`;
+  const R = 66, cx = colX[1], cy = sy - 8;
+  body += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${tint(C.coral, 0.08)}" stroke="${tint(C.gold, 0.18)}" stroke-width="12"/>`;
+  body += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="url(#ringg)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 ${cx} ${cy})"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.6s" begin=".2s" fill="freeze"/></circle>`;
+  body += `<circle cx="${cx}" cy="${cy}" r="${R + 16}" fill="none" stroke="${C.gold}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 8"><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="30s" repeatCount="indefinite"/></circle>`;
+  body += `<g transform="translate(${cx} ${cy - R - 4})"><circle r="17" fill="${C.bg1}"/><g class="flick"><path d="M0,-16 C9,-6 12,1 9,8 C7,14 -7,14 -9,8 C-12,0 -6,-5 -3,-11 C-2,-5 2,-3 0,-16 Z" fill="url(#flame)"/><path d="M0,-2 C4,2 5,6 3,9 C1,11 -2,11 -3,9 C-5,6 -2,3 0,-2 Z" fill="#fff3c4"/></g></g>`;
+  body += txt(cx, cy + 14, 46, 800, C.gold, String(best), 'text-anchor="middle"') + txt(cx, cy + 36, 13, 700, C.ink, best === 1 ? 'DAY' : 'DAYS', 'text-anchor="middle" letter-spacing="2"');
+  body += txt(cx, sy + 92, 17, 700, C.ink, 'Longest streak', 'text-anchor="middle"') + (best ? txt(cx, sy + 114, 14, 500, C.mute, `${nice(bestFrom)} to ${nice(bestTo)} ${bestTo.slice(0, 4)}`, 'text-anchor="middle"') : '');
+  body += `<g class="pop" style="animation-delay:.3s">${txt(colX[2], sy + 4, 54, 800, C.pink, String(active), 'text-anchor="middle"')}${txt(colX[2], sy + 38, 17, 700, C.ink, 'active days', 'text-anchor="middle"')}${txt(colX[2], sy + 62, 14, 500, C.mute, cur ? `current streak: ${cur} ${cur === 1 ? 'day' : 'days'}` : `busiest day: ${busiest[1]} on ${nice(busiest[0])}`, 'text-anchor="middle"')}</g>`;
+  // weekly chart
+  const gx = 60, gw = W - 120, gy = 330, gh = 150, max = Math.max(4, ...weeks.map((w) => w.n));
+  const top = Math.ceil(max / 5) * 5, px = (i) => gx + (i * gw) / (weeks.length - 1), py = (n) => gy + gh - (n / top) * gh;
+  for (let k = 0; k <= 2; k++) { const v = (top * k) / 2, y = py(v); body += `<line x1="${gx}" x2="${gx + gw}" y1="${y}" y2="${y}" stroke="${C.line}" stroke-opacity="${k ? 0.6 : 1}" ${k ? 'stroke-dasharray="3 6"' : ''}/>${k ? txt(gx - 10, y + 4, 12, 500, C.mute, String(v), 'text-anchor="end"') : ''}`; }
+  // the longest streak, shaded
+  const si = weeks.findIndex((w, i) => bestFrom >= w.from && (!weeks[i + 1] || bestFrom < weeks[i + 1].from));
+  const ei = weeks.findIndex((w, i) => bestTo >= w.from && (!weeks[i + 1] || bestTo < weeks[i + 1].from));
+  if (best > 1 && si >= 0 && ei >= 0) { const x1 = px(si) - 6, x2 = px(ei) + 6; body += `<rect x="${x1}" y="${gy - 14}" width="${x2 - x1}" height="${gh + 14}" rx="8" fill="${tint(C.gold, 0.1)}" stroke="${tint(C.gold, 0.45)}" stroke-dasharray="4 4"/>${txt((x1 + x2) / 2, gy - 22, 12, 700, C.gold, `${best}-day streak`, 'text-anchor="middle"')}`; }
+  // smooth line through the weeks
+  const pts = weeks.map((w, i) => [px(i), py(w.n)]);
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], mx = (x0 + x1) / 2; d += ` C${mx.toFixed(1)},${y0.toFixed(1)} ${mx.toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`; }
+  body += `<g clip-path="url(#reveal)"><path d="${d} L${gx + gw},${gy + gh} L${gx},${gy + gh} Z" fill="url(#area)"/><path d="${d}" fill="none" stroke="url(#aurora)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const peaks = weeks.map((w, i) => [w.n, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).filter((p) => p[0] > 0);
+  peaks.forEach(([n, i], k) => { const [x, y] = pts[i]; body += `<circle cx="${x}" cy="${y}" r="6" fill="${C.bg1}" stroke="${[C.pink, C.sky, C.gold][k]}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${[C.pink, C.sky, C.gold][k]}"><animate attributeName="r" values="6;16;6" dur="2.4s" begin="${2.5 + k * 0.4}s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;0;1" dur="2.4s" begin="${2.5 + k * 0.4}s" repeatCount="indefinite"/></circle>${txt(x, y - 14, 12, 800, C.ink, String(n), 'text-anchor="middle"')}`; });
+  body += `</g>`;
+  let lastM = -1; weeks.forEach((w, i) => { const m = new Date(w.from + 'T00:00:00Z').getUTCMonth(); if (m !== lastM && i < weeks.length - 2) { body += txt(px(i), gy + gh + 26, 13, 500, C.mute, MON[m]); lastM = m; } });
+  body += txt(gx, H - 22, 13, 500, C.mute, 'contributions per week');
+  await out('activity.svg', svg(W, H, `GitHub activity: ${total} contributions in the last 12 months, longest streak ${best} days, ${active} active days`, body, DRIFT + `.flick{transform-box:fill-box;transform-origin:center bottom;animation:flick 1.1s ease-in-out infinite alternate}@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}`));
+  console.log(`activity: ${total} contributions, ${active} active days, longest streak ${best} (${bestFrom} to ${bestTo}), current ${cur}, busiest ${busiest.join(' = ')} (${live ? 'live' : 'snapshot'})`);
 }
 console.log('done');

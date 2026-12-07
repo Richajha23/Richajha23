@@ -13,7 +13,7 @@
 
 <br>
 
-<img src="assets/about.svg" width="100%" alt="About Richa: final-year Computer Science (B.Tech) student and Flutter mobile app developer at Arya College of Engineering & IT, Jaipur. Builds cross-platform apps with Flutter, FastAPI and Firebase. CGPA 9.8, four internships, three Smart India Hackathons, four featured projects. Open to full-time Software Engineer or Mobile App Developer roles.">
+<img src="assets/about.svg" width="100%" alt="Hi, I'm Richa. Final year of CSE at Arya College in Jaipur. I mostly build Flutter apps with FastAPI or Firebase, and I'm interning at Tech Pro Solutions on a native Android app in Kotlin. CGPA 9.8, four internships, three Smart India Hackathons, four featured projects. Open to full-time Software Engineer or Mobile App Developer roles.">
 
 <br><br>
 
@@ -21,7 +21,7 @@
 
 <br><br>
 
-<img src="assets/h-projects.svg" width="100%" alt="Featured projects">
+<img src="assets/h-projects.svg" width="100%" alt="Projects">
 
 </div>
 
@@ -40,13 +40,13 @@
 
 <br>
 
-<img src="assets/h-experience.svg" width="100%" alt="Experience and education">
+<img src="assets/h-experience.svg" width="100%" alt="Experience">
 
 <img src="assets/timeline.svg" width="100%" alt="Software Development Intern at Tech Pro Solutions (Dec 2026 to now). Flutter App Developer Intern at Influence Nexus (Jul 2026, completed). Software Developer Intern and Trainee at Corizo. Programming Architect Intern and Trainee at Salesforce Training Program. B.Tech in Computer Science and Engineering at Arya College of Engineering & IT, 2023 to 2027, CGPA 9.8.">
 
 <br><br>
 
-<img src="assets/activity.svg" width="100%" alt="GitHub activity over the last 12 months">
+<img src="assets/activity.svg" width="100%" alt="My GitHub activity: contributions per week, longest streak and active days">
 
 <br><br>
 
@@ -56,22 +56,19 @@
 
 <br><br>
 
-<img src="assets/h-learning.svg" width="100%" alt="Learning and goals">
+<img src="assets/h-learning.svg" width="100%" alt="Right now">
 
-<img src="assets/learning.svg" width="100%" alt="Learning now: Kotlin and native Android, advanced Flutter, iOS with Xcode, FastAPI and PostgreSQL, Salesforce and Apex, Java DSA. Goals: a full-time Software Engineer or Mobile App Developer role, production-ready apps, DSA every week, clean documented repositories, open source.">
+<img src="assets/learning.svg" width="100%" alt="Learning: Kotlin and native Android, advanced Flutter, iOS with Xcode, FastAPI and PostgreSQL, Salesforce and Apex, Java DSA. Next up: a full-time SDE or mobile developer role after graduation, finish the Kotlin app from my internship, DSA every week, push projects here more often.">
 
 <br><br>
 
-<img src="assets/connect.svg" width="100%" alt="Let's build something together. Open to full-time Software Engineer or Mobile App Developer roles, Jaipur, India. Email: jharicha874@gmail.com">
-
-<p>📧 <a href="mailto:jharicha874@gmail.com"><b>jharicha874@gmail.com</b></a></p>
+Want to talk about an internship, a job or a project? Email me at
+<a href="mailto:jharicha874@gmail.com"><b>jharicha874@gmail.com</b></a> or message me on LinkedIn.
 
 <p>
   <a href="mailto:jharicha874@gmail.com"><img src="assets/btn-email.svg" height="46" alt="Email me"></a>
   <a href="https://www.linkedin.com/in/richa-jha-b5b114301/"><img src="assets/btn-linkedin.svg" height="46" alt="LinkedIn"></a>
   <a href="resume/Richa_Kumari_Resume.pdf"><img src="assets/btn-resume.svg" height="46" alt="View resume"></a>
 </p>
-
-<img src="assets/footer.svg" width="100%" alt="Consistency beats perfection. Build. Learn. Improve. Repeat.">
 
 </div>
