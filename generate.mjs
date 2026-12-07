@@ -392,13 +392,14 @@ async function loadDays() {
   const busiest = all.reduce((m, x) => (x[1] > m[1] ? x : m), ['', 0]);
   // contributions per week, for the chart
   const weeks = []; for (let i = 0; i < all.length; i += 7) weeks.push({ from: all[i][0], n: all.slice(i, i + 7).reduce((s, x) => s + x[1], 0) });
-  const W = 1200, H = 800, T_SHOW = 8.5; // seconds until the graph is fully drawn
+  const W = 1200, H = 800, T_SHOW = 11; // seconds until everything is shown
+  const T_FOG = 4.5; // the smoke stays thick until about here // seconds until the graph is fully drawn
   let body = card(W, H) + `<circle class="drift" cx="1060" cy="80" r="140" fill="${C.violet}" opacity=".28" filter="url(#blur)"/><circle class="drift2" cx="160" cy="520" r="140" fill="${C.pink}" opacity=".18" filter="url(#blur)"/>`;
   body += `<defs>
   <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${C.coral}"/><stop offset=".6" stop-color="${C.gold}"/><stop offset="1" stop-color="#ffe7a3"/></linearGradient>
   <linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${C.gold}"/><stop offset=".5" stop-color="${C.coral}"/><stop offset="1" stop-color="${C.pink}"/></linearGradient>
   <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.pink}" stop-opacity=".55"/><stop offset=".6" stop-color="${C.violet}" stop-opacity=".15"/><stop offset="1" stop-color="${C.violet}" stop-opacity="0"/></linearGradient>
-  <clipPath id="reveal"><rect x="0" y="0" width="${W}" height="${H}"><animate attributeName="width" values="0;0;${W}" keyTimes="0;.4;1" dur="${T_SHOW}s" fill="freeze"/></rect></clipPath>
+  <clipPath id="reveal"><rect x="0" y="0" width="${W}" height="${H}"><animate attributeName="width" values="0;0;${W}" keyTimes="0;${((T_FOG + 2.5) / T_SHOW).toFixed(3)};1" dur="${T_SHOW}s" fill="freeze"/></rect></clipPath>
 </defs>`;
   body += '<!--content-->';
   body += txt(40, 52, 24, 800, C.ink, 'My GitHub activity') + txt(W - 40, 50, 13, 500, C.mute, live ? 'updates every day' : `as of ${nice(today)} ${today.slice(0, 4)}`, 'text-anchor="end"');
@@ -408,7 +409,7 @@ async function loadDays() {
   body += `<g class="pop">${txt(colX[0], sy + 4, 54, 800, C.sky, total.toLocaleString('en-US'), 'text-anchor="middle"')}${txt(colX[0], sy + 38, 17, 700, C.ink, 'contributions', 'text-anchor="middle"')}${txt(colX[0], sy + 62, 14, 500, C.mute, `${nice(all[0][0])} ${all[0][0].slice(0, 4)} to ${nice(today)} ${today.slice(0, 4)}`, 'text-anchor="middle"')}</g>`;
   const R = 66, cx = colX[1], cy = sy - 8;
   body += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${tint(C.coral, 0.08)}" stroke="${tint(C.gold, 0.18)}" stroke-width="12"/>`;
-  body += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="url(#ringg)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 ${cx} ${cy})"><animate attributeName="stroke-dashoffset" values="100;100;0" keyTimes="0;.6;1" dur="4.2s" fill="freeze"/></circle>`;
+  body += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="url(#ringg)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 ${cx} ${cy})"><animate attributeName="stroke-dashoffset" values="100;100;0" keyTimes="0;${((T_FOG + 0.8) / (T_FOG + 3)).toFixed(3)};1" dur="${T_FOG + 3}s" fill="freeze"/></circle>`;
   body += `<circle cx="${cx}" cy="${cy}" r="${R + 16}" fill="none" stroke="${C.gold}" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="2 8"><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="30s" repeatCount="indefinite"/></circle>`;
   body += `<g transform="translate(${cx} ${cy - R - 4})"><circle r="17" fill="${C.bg1}"/><g class="flick"><path d="M0,-16 C9,-6 12,1 9,8 C7,14 -7,14 -9,8 C-12,0 -6,-5 -3,-11 C-2,-5 2,-3 0,-16 Z" fill="url(#flame)"/><path d="M0,-2 C4,2 5,6 3,9 C1,11 -2,11 -3,9 C-5,6 -2,3 0,-2 Z" fill="#fff3c4"/></g></g>`;
   body += txt(cx, cy + 14, 46, 800, C.gold, String(best), 'text-anchor="middle"') + txt(cx, cy + 36, 13, 700, C.ink, best === 1 ? 'DAY' : 'DAYS', 'text-anchor="middle" letter-spacing="2"');
@@ -420,7 +421,7 @@ async function loadDays() {
     const shade = (n) => (n === 0 ? 'rgba(157,180,255,.10)' : n <= 2 ? '#7fd4ff' : n <= 4 ? '#9db4ff' : n <= 7 ? '#ff7fb5' : '#ffb347');
     let lastM2 = -1;
     for (let c = 0; c < 53; c++) {
-      const delay = (2.4 + c * 0.075).toFixed(2);
+      const delay = (T_FOG + 0.3 + c * 0.085).toFixed(2);
       for (let r = 0; r < 7; r++) {
         const d = new Date(start); d.setUTCDate(start.getUTCDate() + c * 7 + r); if (d > end) continue;
         const n = days[iso(d)] || 0;
@@ -448,7 +449,7 @@ async function loadDays() {
   for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], mx = (x0 + x1) / 2; d += ` C${mx.toFixed(1)},${y0.toFixed(1)} ${mx.toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`; }
   body += `<g clip-path="url(#reveal)"><path d="${d} L${gx + gw},${gy + gh} L${gx},${gy + gh} Z" fill="url(#area)"/><path d="${d}" fill="none" stroke="url(#aurora)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   const peaks = weeks.map((w, i) => [w.n, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).filter((p) => p[0] > 0);
-  peaks.forEach(([n, i], k) => { const [x, y] = pts[i]; body += `<circle cx="${x}" cy="${y}" r="6" fill="${C.bg1}" stroke="${[C.pink, C.sky, C.gold][k]}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${[C.pink, C.sky, C.gold][k]}"><animate attributeName="r" values="6;16;6" dur="2.4s" begin="${T_SHOW + k * 0.4}s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;0;1" dur="2.4s" begin="${T_SHOW + k * 0.4}s" repeatCount="indefinite"/></circle>${txt(x, y - 14, 12, 800, C.ink, String(n), 'text-anchor="middle"')}`; });
+  peaks.forEach(([n, i], k) => { const [x, y] = pts[i]; body += `<circle cx="${x}" cy="${y}" r="6" fill="${C.bg1}" stroke="${[C.pink, C.sky, C.gold][k]}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${[C.pink, C.sky, C.gold][k]}"><animate attributeName="r" values="6;16;6" dur="2.4s" begin="${T_SHOW + 1 + k * 0.4}s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;0;1" dur="2.4s" begin="${T_SHOW + 1 + k * 0.4}s" repeatCount="indefinite"/></circle>${txt(x, y - 14, 12, 800, C.ink, String(n), 'text-anchor="middle"')}`; });
   body += `</g>`;
   let lastM = -1; weeks.forEach((w, i) => { const m = new Date(w.from + 'T00:00:00Z').getUTCMonth(); if (m !== lastM && i < weeks.length - 2) { body += txt(px(i), gy + gh + 26, 13, 500, C.mute, MON[m]); lastM = m; } });
   body += txt(gx, H - 22, 13, 500, C.mute, 'contributions per week');
@@ -456,24 +457,33 @@ async function loadDays() {
   const mistDefs = `<defs>
   <filter id="smoke" x="-10%" y="-30%" width="120%" height="160%">
     <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="4" seed="11" result="noise"><animate attributeName="seed" values="11;12;13;14;15;16" dur="6s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence>
-    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .86  0 0 0 0 .80  0 0 0 0 1  0 0 0 2.2 -.75" result="wisps"/>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .88  0 0 0 0 .84  0 0 0 0 1  0 0 0 3.2 -.62" result="wisps"/>
     <feComposite in="wisps" in2="SourceGraphic" operator="in" result="shaped"/>
     <feGaussianBlur in="shaped" stdDeviation="2.5"/>
   </filter>
+  <filter id="smoke2" x="-10%" y="-30%" width="120%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.01 0.024" numOctaves="4" seed="29" result="noise"><animate attributeName="seed" values="29;30;31;32;33" dur="5s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence>
+    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 .97  0 0 0 0 .93  0 0 0 0 1  0 0 0 3 -.6" result="wisps"/>
+    <feComposite in="wisps" in2="SourceGraphic" operator="in" result="shaped"/>
+    <feGaussianBlur in="shaped" stdDeviation="3.5"/>
+  </filter>
   <radialGradient id="puff"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  <linearGradient id="haze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.violet}" stop-opacity="0"/><stop offset=".3" stop-color="${C.violet}" stop-opacity=".35"/><stop offset=".6" stop-color="${C.pink}" stop-opacity=".3"/><stop offset="1" stop-color="${C.pink}" stop-opacity="0"/></linearGradient>
+  <linearGradient id="haze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b7b9ee" stop-opacity=".9"/><stop offset=".5" stop-color="#d2c6f0" stop-opacity=".95"/><stop offset="1" stop-color="#e7c3dc" stop-opacity=".9"/></linearGradient>
 </defs>`;
   const puffs = [[120, 230, 260, 150], [380, 380, 300, 170], [650, 220, 320, 160], [900, 400, 300, 170], [1120, 260, 260, 150], [520, 470, 280, 120], [240, 470, 240, 120], [820, 120, 260, 120], [200, 640, 300, 160], [560, 700, 320, 150], [920, 650, 320, 170], [1140, 560, 240, 150]]
     .map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#puff)"><animateTransform attributeName="transform" type="translate" values="${-120 - i * 20} 0;${60 + i * 6} ${i % 2 ? -12 : 12}" dur="${T_SHOW + 2}s" fill="freeze"/></ellipse>`).join('');
+  const puffs2 = [[200, 150, 340, 170], [600, 300, 380, 190], [1000, 180, 340, 170], [300, 520, 360, 180], [800, 560, 380, 190], [1100, 720, 300, 160], [450, 760, 340, 150]]
+    .map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#puff)"><animateTransform attributeName="transform" type="translate" values="${140 + i * 15} 0;${-90 - i * 8} ${i % 2 ? 14 : -14}" dur="${T_SHOW + 3}s" fill="freeze"/></ellipse>`).join('');
   const wisps = [[300, 300, 340, 90], [850, 430, 380, 100], [500, 660, 380, 100]].map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#puff)"><animateTransform attributeName="transform" type="translate" values="0 0;${i ? -90 : 90} ${i ? 10 : -10};0 0" dur="${16 + i * 5}s" repeatCount="indefinite"/></ellipse>`).join('');
   // first the mist rolls in and covers the card, then it thins out to a faint drifting haze
   const mist = `<g clip-path="url(#cardclip)" pointer-events="none">
-  <rect width="${W}" height="${H}" fill="url(#haze)" opacity="0"><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.2;.55;1" dur="${T_SHOW + 1}s" fill="freeze"/></rect>
-  <g filter="url(#smoke)" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.5;1" dur="${T_SHOW + 2}s" fill="freeze"/>${puffs}</g>
-  <g filter="url(#smoke)" opacity="0"><animate attributeName="opacity" values="0;0;.35" keyTimes="0;.7;1" dur="${T_SHOW + 3}s" fill="freeze"/>${wisps}</g>
+  <rect width="${W}" height="${H}" fill="url(#haze)" opacity="0"><animate attributeName="opacity" values="0;.92;.92;0" keyTimes="0;${(1.4 / (T_SHOW - 1)).toFixed(3)};${(T_FOG / (T_SHOW - 1)).toFixed(3)};1" dur="${T_SHOW - 1}s" fill="freeze"/></rect>
+  <g filter="url(#smoke)" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;${(1.2 / (T_SHOW + 1)).toFixed(3)};${((T_FOG + 0.8) / (T_SHOW + 1)).toFixed(3)};1" dur="${T_SHOW + 1}s" fill="freeze"/>${puffs}</g>
+  <g filter="url(#smoke2)" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;${(1 / (T_SHOW + 2)).toFixed(3)};${((T_FOG + 1.5) / (T_SHOW + 2)).toFixed(3)};1" dur="${T_SHOW + 2}s" fill="freeze"/>${puffs2}</g>
+  <g filter="url(#smoke)" opacity="0"><animate attributeName="opacity" values="0;0;.3" keyTimes="0;.75;1" dur="${T_SHOW + 3}s" fill="freeze"/>${wisps}</g>
 </g><defs><clipPath id="cardclip"><rect width="${W}" height="${H}" rx="28"/></clipPath></defs>`;
-  body = head + mistDefs + `<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;.3;1" dur="${T_SHOW - 1}s" fill="freeze"/>` + content + '</g>' + mist;
-  await out('activity.svg', svg(W, H, `GitHub activity: ${total} contributions in the last 12 months, longest streak ${best} days, ${active} active days`, body, DRIFT + `.cell{opacity:0;animation:cellin .6s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes cellin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}.hot{animation:cellin .6s ease-out forwards,hot 2.4s ease-in-out 7s infinite}@keyframes hot{0%,100%{filter:none}50%{filter:brightness(1.4) drop-shadow(0 0 4px #ffb347)}}.flick{transform-box:fill-box;transform-origin:center bottom;animation:flick 1.1s ease-in-out infinite alternate}@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}`));
+  body = head + mistDefs + `<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;${(T_FOG / (T_SHOW - 2)).toFixed(3)};1" dur="${T_SHOW - 2}s" fill="freeze"/>` + content + '</g>' + mist;
+  await out('activity.svg', svg(W, H, `GitHub activity: ${total} contributions in the last 12 months, longest streak ${best} days, ${active} active days`, body, DRIFT + `.cell{opacity:0;animation:cellin .6s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes cellin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}.hot{animation:cellin .6s ease-out forwards,hot 2.4s ease-in-out 11s infinite}@keyframes hot{0%,100%{filter:none}50%{filter:brightness(1.4) drop-shadow(0 0 4px #ffb347)}}.flick{transform-box:fill-box;transform-origin:center bottom;animation:flick 1.1s ease-in-out infinite alternate}@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}`));
   console.log(`activity: ${total} contributions, ${active} active days, longest streak ${best} (${bestFrom} to ${bestTo}), current ${cur}, busiest ${busiest.join(' = ')} (${live ? 'live' : 'snapshot'})`);
 }
 console.log('done');
