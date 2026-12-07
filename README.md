@@ -62,7 +62,9 @@
 
 <br><br>
 
-<img src="assets/connect.svg" width="100%" alt="Let's build something together. Open to full-time Software Engineer or Mobile App Developer roles, Jaipur, India.">
+<img src="assets/connect.svg" width="100%" alt="Let's build something together. Open to full-time Software Engineer or Mobile App Developer roles, Jaipur, India. Email: jharicha874@gmail.com">
+
+<p>📧 <a href="mailto:jharicha874@gmail.com"><b>jharicha874@gmail.com</b></a></p>
 
 <p>
   <a href="mailto:jharicha874@gmail.com"><img src="assets/btn-email.svg" height="46" alt="Email me"></a>

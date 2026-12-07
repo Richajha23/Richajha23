@@ -388,12 +388,13 @@ ${txt(54, 52, 36, 800, C.ink, label)}${txt(54 + tw(label, 36, 0.56) + 24, 51, 18
 
 /* ---- CONNECT: call-to-action card ---- */
 {
-  const W = 1200, H = 190;
+  const W = 1200, H = 236, EMAIL = 'jharicha874@gmail.com';
   let body = card(W, H, 30) + glow(220, 40, 140, C.pink, 0.3) + glow(1000, 160, 150, C.violet, 0.35, 'drift2');
   body += txt(W / 2, 82, 44, 800, 'url(#aurora)', "Let's build something together.", 'text-anchor="middle"');
   body += txt(W / 2, 124, 19, 500, C.mute, 'Open to full-time Software Engineer / Mobile App Developer roles · Jaipur, India', 'text-anchor="middle"');
-  body += [[120, 60, C.sky], [1080, 50, C.gold], [1010, 150, C.mint], [190, 150, C.pink]].map(([x, y, col], i) => `<path d="M${x},${y - 12} L${x + 4},${y - 4} L${x + 12},${y} L${x + 4},${y + 4} L${x},${y + 12} L${x - 4},${y + 4} L${x - 12},${y} L${x - 4},${y - 4} Z" fill="${col}"><animate attributeName="opacity" values=".2;1;.2" dur="${2 + i * 0.5}s" repeatCount="indefinite"/></path>`).join('');
-  await out('connect.svg', svg(W, H, "Let's build something together. Open to full-time Software Engineer or Mobile App Developer roles", body, DRIFT));
+  { const ew = tw(EMAIL, 18, 0.6) + 70, ex = W / 2 - ew / 2; body += `<g class="pop" style="animation-delay:.4s"><rect x="${ex}" y="150" width="${ew}" height="44" rx="22" fill="${tint(C.pink, 0.16)}" stroke="${C.pink}" stroke-width="1.8"/><rect x="${ex + 20}" y="163" width="24" height="18" rx="3" fill="none" stroke="${C.pink}" stroke-width="2"/><path d="M${ex + 21},${164} L${ex + 32},${173} L${ex + 43},${164}" fill="none" stroke="${C.pink}" stroke-width="2" stroke-linejoin="round"/>${txt(ex + 56, 178, 18, 700, C.ink, EMAIL)}</g>`; }
+  body += [[120, 60, C.sky], [1080, 50, C.gold], [1010, 190, C.mint], [190, 190, C.pink]].map(([x, y, col], i) => `<path d="M${x},${y - 12} L${x + 4},${y - 4} L${x + 12},${y} L${x + 4},${y + 4} L${x},${y + 12} L${x - 4},${y + 4} L${x - 12},${y} L${x - 4},${y - 4} Z" fill="${col}"><animate attributeName="opacity" values=".2;1;.2" dur="${2 + i * 0.5}s" repeatCount="indefinite"/></path>`).join('');
+  await out('connect.svg', svg(W, H, "Let's build something together. Open to full-time Software Engineer or Mobile App Developer roles. Email: jharicha874@gmail.com", body, DRIFT));
 }
 
 /* ================= ACTIVITY (live or snapshot) ================= */
