@@ -211,8 +211,11 @@ const SKIN = '#f2c8a6', SKIN2 = '#dca67f', HAIR = '#171014', HAIR2 = '#3d3250', 
    The right hand waves, the left rests on the hip, the head tilts, the eyes blink. Box: 320 x 640. ---- */
 const HEAD = 'data:image/png;base64,' + (await import('node:fs')).readFileSync(new URL('./assets/bitmoji-head.png', import.meta.url)).toString('base64');
 const HS = 0.95, HX = 46, HY = 3; // where the 240 x 280 head picture sits
-const LID = '#f2c095';
-const lid = (cx, cy) => `<g class="av-lid"><ellipse cx="${cx}" cy="${cy}" rx="21" ry="13" fill="${LID}"/><path d="M${cx - 21},${cy + 4} Q${cx},${cy + 13} ${cx + 21},${cy + 4}" stroke="#1a1012" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+/* Eyelids for the blink, in the head picture's own pixels. The Bitmoji's head is tilted, so the left eye
+   (centre 85,138) sits lower than the right one (154,124); each lid is tilted to match. Skin tones come from the picture. */
+const EYES = [[85, 138], [154, 124]], EYE_TILT = -11.5;
+const lids = (id) => `<defs><linearGradient id="lidg-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c39c"/><stop offset=".6" stop-color="#f7cfa0"/><stop offset="1" stop-color="#fad6a8"/></linearGradient></defs>` +
+  EYES.map(([x, y], i) => `<g transform="rotate(${EYE_TILT} ${x} ${y})"><g class="av-lid"><ellipse cx="${x + (i ? 3 : -3)}" cy="${y - 1.5}" rx="26" ry="13" fill="url(#lidg-${id})"/><path d="M${x - 18},${y + 3} Q${x},${y + 10} ${x + 18},${y + 3}" stroke="#3b2622" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".8"/></g></g>`).join('');
 const avatar = (id = 'av') => `
 <g class="av-float">
   <g transform="translate(160 0) scale(1.1 1) translate(-160 0)">
@@ -226,8 +229,7 @@ const avatar = (id = 'av') => `
   </g>
   <!-- head: her Bitmoji, tilting gently -->
   <g><animateTransform attributeName="transform" type="rotate" values="-2 160 250;2 160 250;-2 160 250" dur="6s" repeatCount="indefinite"/>
-    <g transform="translate(${HX} ${HY}) scale(${HS})"><image href="${HEAD}" width="240" height="280"/><path d="M30,48 C30,-2 210,-2 212,48 C196,22 46,22 30,48 Z" fill="#1c1619"/></g>
-    ${lid(HX + 85 * HS, HY + 123 * HS)}${lid(HX + 157 * HS, HY + 120 * HS)}
+    <g transform="translate(${HX} ${HY}) scale(${HS})"><image href="${HEAD}" width="240" height="280"/>${lids(id)}</g>
   </g>
   <g transform="translate(160 0) scale(1.1 1) translate(-160 0)">
     <!-- light-blue blouse under a navy blazer -->
@@ -262,7 +264,7 @@ const avatar = (id = 'av') => `
   </g>
 </g>`;
 const AVCSS = `.av-float{animation:avfloat 4.8s ease-in-out infinite}@keyframes avfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.av-lid{transform-box:fill-box;transform-origin:center top;transform:scaleY(0);animation:lid 4.2s infinite}@keyframes lid{0%,91%,100%{transform:scaleY(0)}94%,96%{transform:scaleY(1)}}`;
+.av-lid{transform-box:fill-box;transform-origin:center top;transform:scaleY(0);animation:lid 4.2s infinite}@keyframes lid{0%,92%,100%{transform:scaleY(0)}94.5%,95.5%{transform:scaleY(1)}}`;
 const txt = (x, y, size, weight, fill, s, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${extra}>${esc(s)}</text>`;
 const wrapN = (s, n) => { const o = []; let cur = ''; for (const w of s.split(' ')) { if ((cur + ' ' + w).trim().length > n) { o.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); } if (cur) o.push(cur); return o; };
 const glow = (cx, cy, r, col, o = 0.3, cls = 'drift') => `<circle class="${cls}" cx="${cx}" cy="${cy}" r="${r}" fill="${col}" opacity="${o}" filter="url(#blur)"/>`;
