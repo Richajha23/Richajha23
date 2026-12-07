@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-label="Achievements: Smart India Hackathon 2023 to 2025, 3rd position at Scintillations Tech Fest, hackathons at UEM, Manipal, Shankara Global and Amity, Miss Fresher 2023, inter-college dance">
+<title>Achievements: Smart India Hackathon 2023 to 2025, 3rd position at Scintillations Tech Fest, hackathons at UEM, Manipal, Shankara Global and Amity, Miss Fresher 2023, inter-college dance</title>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1430"/><stop offset="1" stop-color="#1d2b63"/></linearGradient>
+  <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fd4ff"/><stop offset=".3" stop-color="#9db4ff"/><stop offset=".62" stop-color="#ff7fb5"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="48"/></filter>
+</defs>
+<style>
+text{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.drift{animation:drift 9s ease-in-out infinite alternate}.drift2{animation:drift 12s ease-in-out infinite alternate-reverse}@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-50px,26px)}}
+.pop{opacity:0;animation:pop .5s ease-out forwards}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{opacity:0;animation:rise .6s ease-out forwards}@keyframes rise{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}.bob{animation:bob 5s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.cell,.pop,.rise,.line,.role.first{opacity:1!important}}
+</style>
+<rect width="1200" height="370" rx="28" fill="url(#bg)"/><rect x=".75" y=".75" width="1198.5" height="368.5" rx="27" fill="none" stroke="rgba(157,180,255,.34)" stroke-width="1.5"/><circle class="drift" cx="200" cy="40" r="140" fill="#ffb347" opacity="0.18" filter="url(#blur)"/><circle class="drift2" cx="1050" cy="340" r="150" fill="#ff7fb5" opacity="0.2" filter="url(#blur)"/><g class="bob" style="animation-delay:0.0s"><g class="pop" style="animation-delay:0.00s">
+      <rect x="20" y="24" width="372" height="150" rx="26" fill="rgba(255,179,71,0.12)" stroke="rgba(255,179,71,0.65)" stroke-width="1.6"/>
+      <circle cx="98" cy="99" r="52" fill="rgba(255,179,71,0.2)" stroke="#ffb347" stroke-width="3" stroke-dasharray="6 7"><animateTransform attributeName="transform" type="rotate" from="0 98 99" to="360 98 99" dur="18s" repeatCount="indefinite"/></circle>
+      <text x="98" y="110" font-size="34" font-weight="800" fill="#ffb347" text-anchor="middle">SIH</text>
+      <text x="172" y="86" font-size="19" font-weight="800" fill="#fbf8ff" >Smart India Hackathon</text><text x="172" y="112" font-size="15" font-weight="500" fill="#b9c6e8" >Participant in 2023, 2024</text><text x="172" y="132" font-size="15" font-weight="500" fill="#b9c6e8" >and 2025</text>
+    </g></g><g class="bob" style="animation-delay:-0.9s"><g class="pop" style="animation-delay:0.15s">
+      <rect x="414" y="24" width="372" height="150" rx="26" fill="rgba(255,138,76,0.12)" stroke="rgba(255,138,76,0.65)" stroke-width="1.6"/>
+      <circle cx="492" cy="99" r="52" fill="rgba(255,138,76,0.2)" stroke="#ff8a4c" stroke-width="3" stroke-dasharray="6 7"><animateTransform attributeName="transform" type="rotate" from="0 492 99" to="360 492 99" dur="21s" repeatCount="indefinite"/></circle>
+      <text x="492" y="110" font-size="34" font-weight="800" fill="#ff8a4c" text-anchor="middle">3rd</text>
+      <text x="566" y="86" font-size="19" font-weight="800" fill="#fbf8ff" >Project Leader</text><text x="566" y="112" font-size="15" font-weight="500" fill="#b9c6e8" >Scintillations Tech Fest</text>
+    </g></g><g class="bob" style="animation-delay:-1.8s"><g class="pop" style="animation-delay:0.30s">
+      <rect x="808" y="24" width="372" height="150" rx="26" fill="rgba(127,212,255,0.12)" stroke="rgba(127,212,255,0.65)" stroke-width="1.6"/>
+      <circle cx="886" cy="99" r="52" fill="rgba(127,212,255,0.2)" stroke="#7fd4ff" stroke-width="3" stroke-dasharray="6 7"><animateTransform attributeName="transform" type="rotate" from="0 886 99" to="360 886 99" dur="24s" repeatCount="indefinite"/></circle>
+      <text x="886" y="110" font-size="34" font-weight="800" fill="#7fd4ff" text-anchor="middle">4</text>
+      <text x="960" y="86" font-size="19" font-weight="800" fill="#fbf8ff" >Hackathon hosts</text><text x="960" y="112" font-size="15" font-weight="500" fill="#b9c6e8" >UEM, Manipal, Shankara</text><text x="960" y="132" font-size="15" font-weight="500" fill="#b9c6e8" >Global, Amity University</text>
+    </g></g><g class="bob" style="animation-delay:-2.7s"><g class="pop" style="animation-delay:0.45s">
+      <rect x="217" y="196" width="372" height="150" rx="26" fill="rgba(255,127,181,0.12)" stroke="rgba(255,127,181,0.65)" stroke-width="1.6"/>
+      <circle cx="295" cy="271" r="52" fill="rgba(255,127,181,0.2)" stroke="#ff7fb5" stroke-width="3" stroke-dasharray="6 7"><animateTransform attributeName="transform" type="rotate" from="0 295 271" to="360 295 271" dur="27s" repeatCount="indefinite"/></circle>
+      <text x="295" y="282" font-size="26" font-weight="800" fill="#ff7fb5" text-anchor="middle">2023</text>
+      <text x="369" y="258" font-size="19" font-weight="800" fill="#fbf8ff" >Miss Fresher</text><text x="369" y="284" font-size="15" font-weight="500" fill="#b9c6e8" >Arya College of Engineering</text><text x="369" y="304" font-size="15" font-weight="500" fill="#b9c6e8" >&amp; IT</text>
+    </g></g><g class="bob" style="animation-delay:-3.6s"><g class="pop" style="animation-delay:0.60s">
+      <rect x="611" y="196" width="372" height="150" rx="26" fill="rgba(157,180,255,0.12)" stroke="rgba(157,180,255,0.65)" stroke-width="1.6"/>
+      <circle cx="689" cy="271" r="52" fill="rgba(157,180,255,0.2)" stroke="#9db4ff" stroke-width="3" stroke-dasharray="6 7"><animateTransform attributeName="transform" type="rotate" from="0 689 271" to="360 689 271" dur="30s" repeatCount="indefinite"/></circle>
+      <text x="689" y="282" font-size="26" font-weight="800" fill="#9db4ff" text-anchor="middle">Stage</text>
+      <text x="763" y="258" font-size="19" font-weight="800" fill="#fbf8ff" >Inter-college dance</text><text x="763" y="284" font-size="15" font-weight="500" fill="#b9c6e8" >Competitions and cultural</text><text x="763" y="304" font-size="15" font-weight="500" fill="#b9c6e8" >events</text>
+    </g></g>
+</svg>
