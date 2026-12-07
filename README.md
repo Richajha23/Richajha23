@@ -5,8 +5,14 @@
 <p>
   <a href="mailto:jharicha874@gmail.com"><img src="assets/btn-email.svg" height="46" alt="Email me"></a>
   <a href="https://www.linkedin.com/in/richa-jha-b5b114301/"><img src="assets/btn-linkedin.svg" height="46" alt="LinkedIn"></a>
-  <a href="resume/Richa_Kumari_Resume.pdf"><img src="assets/btn-resume.svg" height="46" alt="View resume"></a>
+  <a href="https://github.com/Richajha23/Richajha23/blob/main/resume/Richa_Kumari_Resume.pdf"><img src="assets/btn-resume.svg" height="46" alt="View resume"></a>
   <a href="https://github.com/Richajha23"><img src="assets/btn-github.svg" height="46" alt="GitHub: Richajha23"></a>
+</p>
+
+<p>
+  📧 <a href="mailto:jharicha874@gmail.com">jharicha874@gmail.com</a> &nbsp;·&nbsp;
+  💼 <a href="https://www.linkedin.com/in/richa-jha-b5b114301/">linkedin.com/in/richa-jha-b5b114301</a> &nbsp;·&nbsp;
+  📄 <a href="https://github.com/Richajha23/Richajha23/blob/main/resume/Richa_Kumari_Resume.pdf">My resume (PDF)</a>
 </p>
 
 <img src="assets/divider.svg" width="100%" alt="">
@@ -62,13 +68,18 @@
 
 <br><br>
 
-Want to talk about an internship, a job or a project? Email me at
-<a href="mailto:jharicha874@gmail.com"><b>jharicha874@gmail.com</b></a> or message me on LinkedIn.
+Want to talk about an internship, a job or a project? Reach me here:
+
+<p>
+  📧 <a href="mailto:jharicha874@gmail.com">jharicha874@gmail.com</a> &nbsp;·&nbsp;
+  💼 <a href="https://www.linkedin.com/in/richa-jha-b5b114301/">linkedin.com/in/richa-jha-b5b114301</a> &nbsp;·&nbsp;
+  📄 <a href="https://github.com/Richajha23/Richajha23/blob/main/resume/Richa_Kumari_Resume.pdf">My resume (PDF)</a>
+</p>
 
 <p>
   <a href="mailto:jharicha874@gmail.com"><img src="assets/btn-email.svg" height="46" alt="Email me"></a>
   <a href="https://www.linkedin.com/in/richa-jha-b5b114301/"><img src="assets/btn-linkedin.svg" height="46" alt="LinkedIn"></a>
-  <a href="resume/Richa_Kumari_Resume.pdf"><img src="assets/btn-resume.svg" height="46" alt="View resume"></a>
+  <a href="https://github.com/Richajha23/Richajha23/blob/main/resume/Richa_Kumari_Resume.pdf"><img src="assets/btn-resume.svg" height="46" alt="View resume"></a>
 </p>
 
 </div>
