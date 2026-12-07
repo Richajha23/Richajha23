@@ -392,7 +392,7 @@ async function loadDays() {
   const busiest = all.reduce((m, x) => (x[1] > m[1] ? x : m), ['', 0]);
   // contributions per week, for the chart
   const weeks = []; for (let i = 0; i < all.length; i += 7) weeks.push({ from: all[i][0], n: all.slice(i, i + 7).reduce((s, x) => s + x[1], 0) });
-  const W = 1200, H = 560, T_SHOW = 7.5; // seconds until the graph is fully drawn
+  const W = 1200, H = 800, T_SHOW = 8.5; // seconds until the graph is fully drawn
   let body = card(W, H) + `<circle class="drift" cx="1060" cy="80" r="140" fill="${C.violet}" opacity=".28" filter="url(#blur)"/><circle class="drift2" cx="160" cy="520" r="140" fill="${C.pink}" opacity=".18" filter="url(#blur)"/>`;
   body += `<defs>
   <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${C.coral}"/><stop offset=".6" stop-color="${C.gold}"/><stop offset="1" stop-color="#ffe7a3"/></linearGradient>
@@ -414,8 +414,28 @@ async function loadDays() {
   body += txt(cx, cy + 14, 46, 800, C.gold, String(best), 'text-anchor="middle"') + txt(cx, cy + 36, 13, 700, C.ink, best === 1 ? 'DAY' : 'DAYS', 'text-anchor="middle" letter-spacing="2"');
   body += txt(cx, sy + 92, 17, 700, C.ink, 'Longest streak', 'text-anchor="middle"') + (best ? txt(cx, sy + 114, 14, 500, C.mute, `${nice(bestFrom)} to ${nice(bestTo)} ${bestTo.slice(0, 4)}`, 'text-anchor="middle"') : '');
   body += `<g class="pop" style="animation-delay:.3s">${txt(colX[2], sy + 4, 54, 800, C.pink, String(active), 'text-anchor="middle"')}${txt(colX[2], sy + 38, 17, 700, C.ink, 'active days', 'text-anchor="middle"')}${txt(colX[2], sy + 62, 14, 500, C.mute, cur ? `current streak: ${cur} ${cur === 1 ? 'day' : 'days'}` : `busiest day: ${busiest[1]} on ${nice(busiest[0])}`, 'text-anchor="middle"')}</g>`;
+  // contribution calendar, laid out like GitHub's (weeks across, Sun..Sat down), in light blue -> pink -> orange
+  {
+    const cs = 16, cg = 4, cx0 = 92, cy0 = 352;
+    const shade = (n) => (n === 0 ? 'rgba(157,180,255,.10)' : n <= 2 ? '#7fd4ff' : n <= 4 ? '#9db4ff' : n <= 7 ? '#ff7fb5' : '#ffb347');
+    let lastM2 = -1;
+    for (let c = 0; c < 53; c++) {
+      const delay = (2.4 + c * 0.075).toFixed(2);
+      for (let r = 0; r < 7; r++) {
+        const d = new Date(start); d.setUTCDate(start.getUTCDate() + c * 7 + r); if (d > end) continue;
+        const n = days[iso(d)] || 0;
+        body += `<rect class="cell${n >= 8 ? ' hot' : ''}" style="animation-delay:${delay}s" x="${cx0 + c * (cs + cg)}" y="${cy0 + r * (cs + cg)}" width="${cs}" height="${cs}" rx="4" fill="${shade(n)}"${n ? '' : ` stroke="rgba(157,180,255,.08)"`}><title>${n} contribution${n === 1 ? '' : 's'} on ${iso(d)}</title></rect>`;
+      }
+      const m = new Date(start.getTime() + c * 7 * 864e5).getUTCMonth();
+      if (m !== lastM2 && c < 51) { body += txt(cx0 + c * (cs + cg), cy0 - 12, 14, 600, C.mute, MON[m]); lastM2 = m; }
+    }
+    [['Mon', 1], ['Wed', 3], ['Fri', 5]].forEach(([l, r]) => { body += txt(cx0 - 12, cy0 + r * (cs + cg) + 13, 13, 600, C.mute, l, 'text-anchor="end"'); });
+    const ly = cy0 + 7 * (cs + cg) + 22, lx = W - 60 - 5 * 20 - 40;
+    body += txt(lx - 10, ly + 13, 13, 500, C.mute, 'Less', 'text-anchor="end"') + [0, 1, 3, 5, 8].map((n, i) => `<rect x="${lx + i * 20}" y="${ly}" width="16" height="16" rx="4" fill="${shade(n)}"/>`).join('') + txt(lx + 5 * 20 + 6, ly + 13, 13, 500, C.mute, 'More');
+    body += txt(cx0 - 52, ly + 13, 13, 500, C.mute, `${total} contributions in the last year`);
+  }
   // weekly chart
-  const gx = 60, gw = W - 120, gy = 330, gh = 150, max = Math.max(4, ...weeks.map((w) => w.n));
+  const gx = 60, gw = W - 120, gy = 600, gh = 120, max = Math.max(4, ...weeks.map((w) => w.n));
   const top = Math.ceil(max / 5) * 5, px = (i) => gx + (i * gw) / (weeks.length - 1), py = (n) => gy + gh - (n / top) * gh;
   for (let k = 0; k <= 2; k++) { const v = (top * k) / 2, y = py(v); body += `<line x1="${gx}" x2="${gx + gw}" y1="${y}" y2="${y}" stroke="${C.line}" stroke-opacity="${k ? 0.6 : 1}" ${k ? 'stroke-dasharray="3 6"' : ''}/>${k ? txt(gx - 10, y + 4, 12, 500, C.mute, String(v), 'text-anchor="end"') : ''}`; }
   // the longest streak, shaded
@@ -443,9 +463,9 @@ async function loadDays() {
   <radialGradient id="puff"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
   <linearGradient id="haze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${C.violet}" stop-opacity="0"/><stop offset=".3" stop-color="${C.violet}" stop-opacity=".35"/><stop offset=".6" stop-color="${C.pink}" stop-opacity=".3"/><stop offset="1" stop-color="${C.pink}" stop-opacity="0"/></linearGradient>
 </defs>`;
-  const puffs = [[120, 230, 260, 150], [380, 380, 300, 170], [650, 220, 320, 160], [900, 400, 300, 170], [1120, 260, 260, 150], [520, 470, 280, 120], [240, 470, 240, 120], [820, 120, 260, 120]]
+  const puffs = [[120, 230, 260, 150], [380, 380, 300, 170], [650, 220, 320, 160], [900, 400, 300, 170], [1120, 260, 260, 150], [520, 470, 280, 120], [240, 470, 240, 120], [820, 120, 260, 120], [200, 640, 300, 160], [560, 700, 320, 150], [920, 650, 320, 170], [1140, 560, 240, 150]]
     .map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#puff)"><animateTransform attributeName="transform" type="translate" values="${-120 - i * 20} 0;${60 + i * 6} ${i % 2 ? -12 : 12}" dur="${T_SHOW + 2}s" fill="freeze"/></ellipse>`).join('');
-  const wisps = [[300, 300, 340, 90], [850, 330, 380, 100]].map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#puff)"><animateTransform attributeName="transform" type="translate" values="0 0;${i ? -90 : 90} ${i ? 10 : -10};0 0" dur="${16 + i * 5}s" repeatCount="indefinite"/></ellipse>`).join('');
+  const wisps = [[300, 300, 340, 90], [850, 430, 380, 100], [500, 660, 380, 100]].map(([x, y, rx, ry], i) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#puff)"><animateTransform attributeName="transform" type="translate" values="0 0;${i ? -90 : 90} ${i ? 10 : -10};0 0" dur="${16 + i * 5}s" repeatCount="indefinite"/></ellipse>`).join('');
   // first the mist rolls in and covers the card, then it thins out to a faint drifting haze
   const mist = `<g clip-path="url(#cardclip)" pointer-events="none">
   <rect width="${W}" height="${H}" fill="url(#haze)" opacity="0"><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.2;.55;1" dur="${T_SHOW + 1}s" fill="freeze"/></rect>
@@ -453,7 +473,7 @@ async function loadDays() {
   <g filter="url(#smoke)" opacity="0"><animate attributeName="opacity" values="0;0;.35" keyTimes="0;.7;1" dur="${T_SHOW + 3}s" fill="freeze"/>${wisps}</g>
 </g><defs><clipPath id="cardclip"><rect width="${W}" height="${H}" rx="28"/></clipPath></defs>`;
   body = head + mistDefs + `<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;.3;1" dur="${T_SHOW - 1}s" fill="freeze"/>` + content + '</g>' + mist;
-  await out('activity.svg', svg(W, H, `GitHub activity: ${total} contributions in the last 12 months, longest streak ${best} days, ${active} active days`, body, DRIFT + `.flick{transform-box:fill-box;transform-origin:center bottom;animation:flick 1.1s ease-in-out infinite alternate}@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}`));
+  await out('activity.svg', svg(W, H, `GitHub activity: ${total} contributions in the last 12 months, longest streak ${best} days, ${active} active days`, body, DRIFT + `.cell{opacity:0;animation:cellin .6s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes cellin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}.hot{animation:cellin .6s ease-out forwards,hot 2.4s ease-in-out 7s infinite}@keyframes hot{0%,100%{filter:none}50%{filter:brightness(1.4) drop-shadow(0 0 4px #ffb347)}}.flick{transform-box:fill-box;transform-origin:center bottom;animation:flick 1.1s ease-in-out infinite alternate}@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}`));
   console.log(`activity: ${total} contributions, ${active} active days, longest streak ${best} (${bestFrom} to ${bestTo}), current ${cur}, busiest ${busiest.join(' = ')} (${live ? 'live' : 'snapshot'})`);
 }
 console.log('done');
