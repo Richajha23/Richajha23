@@ -486,4 +486,44 @@ async function loadDays() {
   await out('activity.svg', svg(W, H, `GitHub activity: ${total} contributions in the last 12 months, longest streak ${best} days, ${active} active days`, body, DRIFT + `.cell{opacity:0;animation:cellin .6s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes cellin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}.hot{animation:cellin .6s ease-out forwards,hot 2.4s ease-in-out 11s infinite}@keyframes hot{0%,100%{filter:none}50%{filter:brightness(1.4) drop-shadow(0 0 4px #ffb347)}}.flick{transform-box:fill-box;transform-origin:center bottom;animation:flick 1.1s ease-in-out infinite alternate}@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}`));
   console.log(`activity: ${total} contributions, ${active} active days, longest streak ${best} (${bestFrom} to ${bestTo}), current ${cur}, busiest ${busiest.join(' = ')} (${live ? 'live' : 'snapshot'})`);
 }
+
+/* ================= WEBSITE (index.html, for Vercel) =================
+   The same profile as README.md, as a web page: richa's README inside a dark GitHub-like page. */
+{
+  const readme = await readFile(path.join(root, 'README.md'), 'utf8');
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richa Jha · Flutter and Android developer</title>
+<meta name="description" content="Richa Jha: final-year CSE student at Arya College, Jaipur. Flutter, Kotlin, FastAPI and Firebase. Projects, experience, achievements and GitHub activity.">
+<meta property="og:title" content="Richa Jha · Flutter and Android developer">
+<meta property="og:description" content="Projects, experience, achievements and GitHub activity.">
+<link rel="icon" href="assets/avatar.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d1117; color: #e6edf3; font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 56px; }
+  img { max-width: 100%; height: auto; }
+  a { color: #7fd4ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 6px; vertical-align: top; }
+  p { margin: 14px 0; }
+  footer { text-align: center; color: #8b95a7; font-size: 14px; margin-top: 28px; }
+  @media (max-width: 640px) { td { display: block; width: 100% !important; } }
+</style>
+</head>
+<body>
+<main>
+${readme}
+<footer>Also on GitHub: <a href="https://github.com/Richajha23">github.com/Richajha23</a></footer>
+</main>
+</body>
+</html>
+`;
+  await writeFile(path.join(root, 'index.html'), html);
+}
 console.log('done');
