@@ -126,6 +126,7 @@ const PROJECTS = [
   { n: '02', accent: C.violet, tag: 'Internship', title: 'Influence Nexus', sub: 'Creator-economy product', desc: 'Responsive Flutter screens for Android and iOS. An office project, so only non-confidential details are shown.', pts: ['FastAPI backend services', 'Firebase and authentication', 'Worked with web and backend teams'], tech: ['Flutter', 'FastAPI', 'Firebase'], file: 'project-influence-nexus.svg' },
   { n: '03', accent: C.mint, tag: 'Mobile app', title: 'Online Voting System', sub: 'Secure voting on a phone', desc: 'Authenticated users cast votes and see real-time vote tracking.', pts: ['Firebase Authentication sign-in', 'Real-time vote tracking', 'Duplicate-vote prevention'], tech: ['Flutter', 'Firebase Auth', 'Cloud Firestore'], file: 'project-voting-system.svg' },
   { n: '04', accent: C.sky, tag: 'Flutter', title: 'Simple Calculator', sub: 'Clean, responsive arithmetic', desc: 'A responsive calculator for standard arithmetic operations with a clean, reusable widget-based UI.', pts: ['Standard arithmetic operations', 'Reusable widgets', 'Responsive layout'], tech: ['Flutter', 'Dart'], file: 'project-calculator.svg' },
+  { n: '05', accent: C.pink, tag: 'Live web game', title: 'The Haunted Resume', sub: 'A playable 3D horror portfolio', desc: 'My resume as a haunted mansion: read a memory in each room, break 7 seals and rescue me. Play it at haunted-resume.vercel.app', pts: ['Third-person 3D with a flying ghost', 'Hints, map and auto-walk', 'Professional Mode for a plain view'], tech: ['React', 'Three.js', 'TypeScript', 'Vite'], file: 'project-haunted-resume.svg' },
 ];
 
 /* ================= SKILLS ================= */
@@ -254,7 +255,7 @@ await out('avatar.svg', svg(400, 400, "Richa's Bitmoji in a navy blazer, waving"
 {
   const W = 1200, H = 520, PX = 30, PY = 30, PW = 280, PH = 460, k = 0.68;
   const lines = wrapN("I'm in my final year of CSE at Arya College in Jaipur. I mostly build Flutter apps, usually with FastAPI or Firebase behind them. Right now I'm interning at Tech Pro Solutions, working on a native Android app in Kotlin. Outside of code you'll find me at hackathons, college fests and dance practice.", 80);
-  const tiles = [['9.8', 'CGPA', C.mint], ['4', 'internships', C.pink], ['3', 'years at Smart India Hackathon', C.gold], ['4', 'featured projects', C.sky]];
+  const tiles = [['9.8', 'CGPA', C.mint], ['4', 'internships', C.pink], ['3', 'years at Smart India Hackathon', C.gold], ['5', 'featured projects', C.sky]];
   const tx0 = 350, tW = (W - 40 - tx0 - 3 * 14) / 4, oy = 28;
   let body = card(W, H) + glow(220, 460, 160, C.sky, 0.3) + glow(1100, 60, 140, C.pink, 0.24, 'drift2');
   body += `<defs><clipPath id="stage"><rect x="${PX}" y="${PY}" width="${PW}" height="${PH}" rx="30"/></clipPath><linearGradient id="stagebg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16224f"/><stop offset="1" stop-color="#0a1230"/></linearGradient></defs>`;
@@ -271,7 +272,7 @@ await out('avatar.svg', svg(400, 400, "Richa's Bitmoji in a navy blazer, waving"
   tiles.forEach(([big, small, a], i) => { const x = tx0 + i * (tW + 14); body += `<g class="pop" style="animation-delay:${(0.8 + i * 0.12).toFixed(2)}s"><rect x="${x}" y="${ty}" width="${tW}" height="88" rx="20" fill="${tint(a, 0.12)}" stroke="${tint(a, 0.65)}"/>${txt(x + 20, ty + 44, 36, 800, a, big)}${wrapN(small, 20).map((l, j) => txt(x + 20, ty + 66 + j * 15, 13, 500, C.mute, l)).join('')}</g>`; });
   const cy2 = ty + 88 + 22, cw = tw('Open to full-time SDE and mobile developer roles', 15) + 56;
   body += `<g class="pop" style="animation-delay:1.4s"><rect x="${tx0}" y="${cy2}" width="${cw}" height="34" rx="17" fill="${tint(C.mint, 0.14)}" stroke="${tint(C.mint, 0.8)}"/><circle cx="${tx0 + 20}" cy="${cy2 + 17}" r="5" fill="${C.mint}"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>${txt(tx0 + 36, cy2 + 22, 15, 700, C.ink, 'Open to full-time SDE and mobile developer roles')}</g>`;
-  await out('about.svg', svg(W, H, "About Richa: final-year CSE student and Flutter developer, CGPA 9.8, four internships, three Smart India Hackathons, four featured projects", body, AVCSS + DRIFT + `.bubble{animation:bub 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:left bottom}@keyframes bub{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.6deg) translateY(-3px)}}`));
+  await out('about.svg', svg(W, H, "About Richa: final-year CSE student and Flutter developer, CGPA 9.8, four internships, three Smart India Hackathons, five featured projects", body, AVCSS + DRIFT + `.bubble{animation:bub 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:left bottom}@keyframes bub{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.6deg) translateY(-3px)}}`));
 }
 /* ---- section headings (a dark bar, so they read well on a white or a dark GitHub page) ---- */
 for (const [file, label, sub, a] of [['h-projects.svg', 'Projects', '', C.coral], ['h-experience.svg', 'Experience', '', C.violet], ['h-achievements.svg', 'Achievements', '', C.gold], ['h-learning.svg', 'Right now', '', C.mint]]) {
