@@ -548,3 +548,53 @@ ${WALKCSS}${BOBCSS}`;
 console.log(`github data from ${GHD.fetchedAt}: ${S.total} contributions in all, ${S.last12Months} in the last 12 months, current streak ${S.currentStreak.days}, longest ${S.longestStreak.days}`);
 console.log(`avatar art: face = ${facePng ? 'sprites/avatar-face.png' : photoJpg ? 'photo.jpg' : 'initials'}, walker = ${WALK ? `sprites/avatar-walk.png (${WALK.frames} frames)` : 'drawn figure'}`);
 console.log('done');
+
+/* ---------- the web page (richa-jha.vercel.app): this README inside a page with the same interface look ---------- */
+{
+  const RAW = 'https://github.com/Richajha23/Richajha23/raw/main/';
+  // the two pictures the daily job redraws are loaded straight from GitHub, so the page stays current between deploys;
+  // if that fails, the copy published with the page is shown instead
+  const live = (md) => md.replace(/<img src="(assets\/(?:contribution-world|stats)\.svg)"/g, (m, p) => `<img src="${RAW}${p}" onerror="this.onerror=null;this.src='${p}'"`);
+  const md = live(await readFile(path.join(root, 'README.md'), 'utf8'));
+  const page = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richa Jha · Mobile app developer</title>
+<meta name="description" content="Richa Jha: final-year CSE student at Arya College, Jaipur. Flutter, Kotlin, FastAPI and Firebase. Projects, experience, achievements and live GitHub activity.">
+<meta property="og:title" content="Richa Jha · Mobile app developer">
+<meta property="og:description" content="Projects, experience, achievements and live GitHub activity.">
+<meta property="og:image" content="https://richa-jha.vercel.app/assets/workstation-still.webp">
+<link rel="icon" href="assets/photo.jpg">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { background: #030c12; }
+  body { margin: 0; color: ${ICE}; font: 16px/1.6 ${SANS}; background: linear-gradient(rgba(2,10,15,.86), rgba(2,10,15,.94)), url(assets/bg/wide-a.jpg) center top / cover fixed #030c12; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 18px 56px; }
+  img { max-width: 100%; height: auto; }
+  a { color: ${CYAN}; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a img { transition: transform .15s ease, filter .15s ease; }
+  a:hover img { transform: translateY(-2px); filter: brightness(1.12); }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 6px; vertical-align: top; }
+  p { margin: 14px 0; }
+  sub { color: ${MUTE}; font-size: 13px; }
+  footer { text-align: center; color: ${MUTE}; font-size: 14px; margin-top: 28px; }
+  @media (max-width: 640px) { td { display: block; width: 100% !important; } td img { width: 100% !important; } }
+  @media (prefers-reduced-motion: reduce) { a img { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+${md}
+<footer>Also on GitHub: <a href="https://github.com/Richajha23">github.com/Richajha23</a></footer>
+</main>
+</body>
+</html>
+`;
+  await writeFile(path.join(root, 'index.html'), page);
+}
+

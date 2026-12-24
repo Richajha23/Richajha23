@@ -7,7 +7,7 @@
 <p><sub>My avatar at her workstation with Nova, rendered from a 3D scene I built. The numbers on her screens are my real GitHub data.</sub></p>
 
 <p>
-  <a href="https://richa-jha.vercel.app"><img src="assets/btn-portfolio.svg" height="46" alt="My portfolio"></a>
+  <a href="https://haunted-resume.vercel.app/"><img src="assets/btn-portfolio.svg" height="46" alt="My portfolio"></a>
   <a href="https://haunted-resume.vercel.app"><img src="assets/btn-haunted.svg" height="46" alt="The Haunted Resume"></a>
 </p>
 <p>
@@ -92,7 +92,7 @@
 <p>Want to talk about an internship, a job or a project? Reach me here.</p>
 
 <p>
-  <a href="https://richa-jha.vercel.app"><img src="assets/btn-portfolio.svg" height="46" alt="My portfolio"></a>
+  <a href="https://haunted-resume.vercel.app/"><img src="assets/btn-portfolio.svg" height="46" alt="My portfolio"></a>
   <a href="https://haunted-resume.vercel.app"><img src="assets/btn-haunted.svg" height="46" alt="The Haunted Resume"></a>
 </p>
 <p>
