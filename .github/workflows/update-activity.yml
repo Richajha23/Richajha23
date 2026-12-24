@@ -1,4 +1,4 @@
-name: Update activity picture
+name: Update contribution world and statistics
 
 on:
   schedule:
@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - "generate.mjs"
+      - "scripts/**"
 
 permissions:
   contents: write
@@ -24,19 +25,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Draw the picture from live numbers
+      - name: Fetch the real numbers from GitHub
         env:
-          GH_USERNAME: ${{ github.repository_owner }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: ${{ github.repository_owner }}
+        run: node scripts/github-data.mjs
+      - name: Draw the pictures
         run: node generate.mjs
-      - name: Save it
+      - name: Save them
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/activity.svg
+          git add data/github.json assets/*.svg
           if git diff --cached --quiet; then
             echo "Already up to date."
           else
-            git commit -m "Update activity picture"
+            git commit -m "Update contribution world and statistics"
             git push
           fi

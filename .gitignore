@@ -1,3 +1,12 @@
 .DS_Store
 .vercel
 .env*
+
+# local tooling
+node_modules/
+dist/
+web/tools/face/.cache/
+
+# the 3D scene and render tools stay on this Mac; only their output in assets/ is published
+web/
+profile-preview.html

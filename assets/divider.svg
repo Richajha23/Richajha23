@@ -1,17 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="12" viewBox="0 0 1200 12" role="img" aria-label="divider">
 <title>divider</title>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1430"/><stop offset="1" stop-color="#1d2b63"/></linearGradient>
-  <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fd4ff"/><stop offset=".3" stop-color="#9db4ff"/><stop offset=".62" stop-color="#ff7fb5"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06161D"/><stop offset="1" stop-color="#030C12"/></linearGradient>
+  <linearGradient id="aurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9A3C"/><stop offset=".5" stop-color="#46D7FA"/><stop offset="1" stop-color="#FF5CB8"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46D7FA" stop-opacity=".95"/><stop offset=".45" stop-color="#46D7FA" stop-opacity=".45"/><stop offset=".8" stop-color="#FF9A3C" stop-opacity=".9"/><stop offset="1" stop-color="#FF5CB8" stop-opacity=".9"/></linearGradient>
+  <linearGradient id="veil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#020a0f" stop-opacity=".84"/><stop offset=".55" stop-color="#020a0f" stop-opacity=".7"/><stop offset="1" stop-color="#020a0f" stop-opacity=".36"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".055"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="48"/></filter>
 </defs>
 <style>
-text{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+text{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}
+.drift{animation:drift 11s ease-in-out infinite alternate}.drift2{animation:drift 14s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-46px,24px)}}
+.pop{animation:pop .5s ease-out both}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s ease-out both}@keyframes rise{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.cell,.pop,.rise,.line,.role.first{opacity:1!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 
-<defs><linearGradient id="mv" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#7fd4ff" stop-opacity=".15"/><stop offset=".25" stop-color="#9db4ff"/><stop offset=".5" stop-color="#ff7fb5"/><stop offset=".75" stop-color="#ffb347"/><stop offset="1" stop-color="#7fd4ff" stop-opacity=".15"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="400 0" dur="4s" repeatCount="indefinite"/></linearGradient></defs>
-<rect y="4" width="1200" height="4" rx="2" fill="url(#mv)"/>
+<defs><linearGradient id="mv" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#FF9A3C" stop-opacity=".1"/><stop offset=".25" stop-color="#46D7FA"/><stop offset=".5" stop-color="#46D7FA"/><stop offset=".75" stop-color="#FF5CB8"/><stop offset="1" stop-color="#FF9A3C" stop-opacity=".1"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="400 0" dur="5s" repeatCount="indefinite"/></linearGradient></defs>
+<rect y="5" width="1200" height="2" rx="1" fill="url(#mv)"/>
 </svg>
